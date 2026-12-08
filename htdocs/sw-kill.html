@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clear App Cache</title>
+<body>
+<h1>Clearing app cache...</h1>
+<pre id="log">Starting</pre>
+<script>
+const log = document.getElementById('log');
+function write(message) {
+    log.textContent += '\n' + message;
+}
+
+(async function () {
+    try {
+        if ('serviceWorker' in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            write('Service workers: ' + regs.length);
+            await Promise.all(regs.map(reg => reg.unregister()));
+            write('Service workers unregistered.');
+        } else {
+            write('Service workers not supported.');
+        }
+
+        if (window.caches) {
+            const keys = await caches.keys();
+            write('Caches: ' + keys.join(', '));
+            await Promise.all(keys.map(key => caches.delete(key)));
+            write('Caches cleared.');
+        } else {
+            write('Cache API not supported.');
+        }
+
+        write('Done. Open /test.html, then /');
+    } catch (err) {
+        write('Failed: ' + (err && err.message ? err.message : err));
+    }
+})();
+</script>
+</body>
+</html>

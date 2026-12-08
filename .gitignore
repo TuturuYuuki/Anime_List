@@ -1,0 +1,18 @@
+# Database dumps & private backups
+*.sql
+*.sql.gz
+*.sqlite
+*.db
+
+# Environment & local secrets
+.env
+.env.*
+
+# User-uploaded files, image cache & custom login artwork
+htdocs/uploads/
+htdocs/assets/auth-hero-custom.*
+
+# OS / Editor / Logs
+.DS_Store
+Thumbs.db
+*.log
