@@ -1200,20 +1200,20 @@
             body.theme-light .auth-forms-copy { color: #475569 !important; }
 
             body.theme-light .lg-theme-switch {
-                background: rgba(15, 23, 42, 0.06);
-                border-color: rgba(15, 23, 42, 0.12);
-                box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 4px 10px rgba(15, 23, 42, 0.05);
+                background: var(--pill-track-bg, rgba(241, 245, 252, 0.82)) !important;
+                border-color: var(--pill-track-border, rgba(15, 23, 42, 0.11)) !important;
+                box-shadow: var(--shadow-glass, inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 4px 10px rgba(15, 23, 42, 0.05)) !important;
             }
 
             body.theme-light .auth-tab-row {
-                background: rgba(15, 23, 42, 0.055) !important;
-                border-color: rgba(15, 23, 42, 0.08) !important;
+                background: var(--pill-track-bg, rgba(241, 245, 252, 0.82)) !important;
+                border-color: var(--pill-track-border, rgba(15, 23, 42, 0.11)) !important;
             }
 
             body.theme-light .auth-tab-slider {
-                background: linear-gradient(145deg, #ffffff, #f8fafc);
-                border-color: rgba(15, 23, 42, 0.09);
-                box-shadow: 0 6px 16px rgba(15, 23, 42, 0.09), inset 0 1.5px 0 #ffffff;
+                background: var(--control-layer, linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(241, 245, 252, 0.76))) !important;
+                border-color: var(--control-layer-border, rgba(15, 23, 42, 0.12)) !important;
+                box-shadow: var(--pill-rest-shadow, 0 6px 16px rgba(15, 23, 42, 0.09), inset 0 1.5px 0 #ffffff) !important;
             }
 
             body.theme-light .auth-tab { color: #64748b !important; }
@@ -1285,7 +1285,11 @@
 
             .lg-draggable-switcher.is-dragging .lg-theme-switch-thumb,
             .lg-draggable-switcher.is-dragging .auth-tab-slider {
-                transition: none !important;
+                transition:
+                    scale 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                    background 0.24s ease,
+                    border-color 0.24s ease,
+                    box-shadow 0.24s ease !important;
                 animation: none !important;
             }
             .lg-theme-switch.lg-drag-snap .lg-theme-switch-thumb,
@@ -1530,6 +1534,83 @@
 
             .auth-text-swap {
                 animation: authTextFadeSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+            }
+
+            .lg-theme-switch,
+            .auth-tab-row {
+                overflow: visible !important;
+                background: var(--pill-track-bg, var(--control-bg, rgba(30, 18, 58, 0.72))) !important;
+                border-color: var(--pill-track-border, var(--border-glass, rgba(196, 181, 253, 0.24))) !important;
+            }
+            .lg-theme-switch-opt,
+            .auth-tab {
+                position: relative !important;
+                z-index: 20 !important;
+                transition: color 0.24s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+            }
+            .lg-theme-switch-opt:active,
+            .auth-tab:active {
+                transform: scale(0.95) !important;
+            }
+            .lg-theme-switch-thumb,
+            .auth-tab-slider {
+                z-index: 5 !important;
+                background: var(--control-layer, linear-gradient(145deg, rgba(167, 139, 250, 0.32), rgba(139, 92, 246, 0.16))) !important;
+                border: 1px solid var(--control-layer-border, rgba(167, 139, 250, 0.42)) !important;
+                box-shadow: var(--pill-rest-shadow, 0 6px 16px rgba(10, 5, 28, 0.32), inset 0 1.5px 1px rgba(196, 181, 253, 0.32)) !important;
+            }
+            .lg-theme-switch-thumb,
+            .auth-tab-slider {
+                scale: 1 1;
+                transform: translateZ(0);
+                transform-origin: center center;
+                animation: none !important;
+                transition:
+                    left 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+                    scale 0.56s cubic-bezier(0.26, 1.34, 0.42, 1),
+                    background 0.28s ease,
+                    border-color 0.28s ease,
+                    box-shadow 0.28s ease !important;
+            }
+            .lg-theme-switch.is-bubble-active .lg-theme-switch-thumb,
+            .auth-tab-row.is-bubble-active .auth-tab-slider {
+                transition:
+                    left 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+                    scale 0.56s cubic-bezier(0.26, 1.34, 0.42, 1),
+                    background 0.28s ease,
+                    border-color 0.28s ease,
+                    box-shadow 0.28s ease !important;
+            }
+            .lg-theme-switch.is-dragging .lg-theme-switch-thumb,
+            .auth-tab-row.is-dragging .auth-tab-slider {
+                transition:
+                    scale 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                    background 0.24s ease,
+                    border-color 0.24s ease,
+                    box-shadow 0.24s ease !important;
+            }
+            .lg-theme-switch.is-bubble-active .lg-theme-switch-thumb,
+            .lg-theme-switch.is-dragging .lg-theme-switch-thumb,
+            .auth-tab-row.is-bubble-active .auth-tab-slider,
+            .auth-tab-row.is-dragging .auth-tab-slider {
+                scale: calc(1.18 + (var(--lg-delta, 0) * 0.018)) calc(1.36 - (var(--lg-delta, 0) * 0.012)) !important;
+                background: var(--pill-active-bg, linear-gradient(145deg, rgba(167, 139, 250, 0.20), rgba(124, 58, 237, 0.08))) !important;
+                border-color: var(--pill-active-border, rgba(167, 139, 250, 0.62)) !important;
+                box-shadow: var(--pill-caustic-shadow,
+                    inset 0 1.5px 1.5px rgba(196, 181, 253, 0.56),
+                    inset 0 -1.5px 2px rgba(139, 92, 246, 0.36),
+                    inset 2px 0 4px rgba(167, 139, 250, 0.26),
+                    inset -2px 0 4px rgba(124, 58, 237, 0.30),
+                    0 10px 24px -6px rgba(10, 5, 28, 0.48)) !important;
+            }
+            @media (hover: hover) and (pointer: fine) {
+                .lg-theme-switch.is-bubble-active .lg-theme-switch-thumb,
+                .lg-theme-switch.is-dragging .lg-theme-switch-thumb,
+                .auth-tab-row.is-bubble-active .auth-tab-slider,
+                .auth-tab-row.is-dragging .auth-tab-slider {
+                    backdrop-filter: blur(2.5px) saturate(135%) brightness(1.06);
+                    -webkit-backdrop-filter: blur(2.5px) saturate(135%) brightness(1.06);
+                }
             }
 
             /* --- Mobile Responsive (<= 820px) & Tiered GPU Optimization --- */

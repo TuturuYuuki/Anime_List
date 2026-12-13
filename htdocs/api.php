@@ -2333,6 +2333,123 @@ switch ($action) {
         ]);
         break;
 
+    case 'get_vault_sync_state':
+        $db = getDB();
+        $userId = requireAuth($db);
+        ensureAppSettingsTable($db);
+        $raw = getSetting($db, userSettingKey($userId, 'vault_sync_state'), '');
+        $decoded = $raw !== '' ? json_decode($raw, true) : null;
+        if (!is_array($decoded)) $decoded = [];
+
+        $syncedIds = array_values(array_unique(array_filter(
+            array_map('intval', is_array($decoded['synced_ids'] ?? null) ? $decoded['synced_ids'] : []),
+            static fn($n) => $n > 0
+        )));
+        $failedRaw = is_array($decoded['failed_items'] ?? null) ? array_slice($decoded['failed_items'], 0, 100) : [];
+        $failedItems = [];
+        foreach ($failedRaw as $fi) {
+            if (!is_array($fi)) continue;
+            $failedItems[] = [
+                'id' => (int)($fi['id'] ?? 0),
+                'title' => mb_substr(trim((string)($fi['title'] ?? '')), 0, 160),
+                'reason' => mb_substr(trim((string)($fi['reason'] ?? '')), 0, 200)
+            ];
+        }
+
+        jsonResponse([
+            'success' => true,
+            'state' => [
+                'synced_ids' => $syncedIds,
+                'failed_items' => $failedItems,
+                'last_run_at' => (string)($decoded['last_run_at'] ?? ''),
+                'last_mode' => (string)($decoded['last_mode'] ?? ''),
+                'last_summary' => (string)($decoded['last_summary'] ?? ''),
+                'is_running' => !empty($decoded['is_running']),
+                'active_run_id' => (string)($decoded['active_run_id'] ?? ''),
+                'progress_done' => (int)($decoded['progress_done'] ?? 0),
+                'progress_total' => (int)($decoded['progress_total'] ?? 0),
+                'progress_title' => (string)($decoded['progress_title'] ?? ''),
+                'progress_eta' => (string)($decoded['progress_eta'] ?? ''),
+                'updated_at' => (string)($decoded['updated_at'] ?? '')
+            ]
+        ]);
+        break;
+
+    case 'save_vault_sync_state':
+        $db = getDB();
+        $userId = requireAuth($db);
+        ensureAppSettingsTable($db);
+        $rawBody = file_get_contents('php://input');
+        $payload = json_decode($rawBody ?: '{}', true);
+        if (!is_array($payload)) $payload = [];
+
+        $existingRaw = getSetting($db, userSettingKey($userId, 'vault_sync_state'), '');
+        $existing = $existingRaw !== '' ? json_decode($existingRaw, true) : null;
+        if (!is_array($existing)) $existing = [];
+
+        $syncedIds = array_key_exists('synced_ids', $payload) && is_array($payload['synced_ids'])
+            ? $payload['synced_ids']
+            : (is_array($existing['synced_ids'] ?? null) ? $existing['synced_ids'] : []);
+        $syncedIds = array_values(array_unique(array_filter(
+            array_map('intval', $syncedIds),
+            static fn($n) => $n > 0
+        )));
+
+        $failedInput = array_key_exists('failed_items', $payload) && is_array($payload['failed_items'])
+            ? $payload['failed_items']
+            : (is_array($existing['failed_items'] ?? null) ? $existing['failed_items'] : []);
+        $failedItems = [];
+        foreach (array_slice($failedInput, 0, 100) as $fi) {
+            if (!is_array($fi)) continue;
+            $t = mb_substr(trim((string)($fi['title'] ?? '')), 0, 160);
+            if ($t === '') continue;
+            $failedItems[] = [
+                'id' => (int)($fi['id'] ?? 0),
+                'title' => $t,
+                'reason' => mb_substr(trim((string)($fi['reason'] ?? '')), 0, 200)
+            ];
+        }
+
+        $cleanState = [
+            'synced_ids' => $syncedIds,
+            'failed_items' => $failedItems,
+            'last_run_at' => array_key_exists('last_run_at', $payload)
+                ? mb_substr(trim((string)$payload['last_run_at']), 0, 60)
+                : (string)($existing['last_run_at'] ?? ''),
+            'last_mode' => array_key_exists('last_mode', $payload)
+                ? mb_substr(trim((string)$payload['last_mode']), 0, 30)
+                : (string)($existing['last_mode'] ?? ''),
+            'last_summary' => array_key_exists('last_summary', $payload)
+                ? mb_substr(trim((string)$payload['last_summary']), 0, 240)
+                : (string)($existing['last_summary'] ?? ''),
+            'is_running' => array_key_exists('is_running', $payload)
+                ? (bool)$payload['is_running']
+                : !empty($existing['is_running']),
+            'active_run_id' => array_key_exists('active_run_id', $payload)
+                ? mb_substr(trim((string)$payload['active_run_id']), 0, 64)
+                : (string)($existing['active_run_id'] ?? ''),
+            'progress_done' => array_key_exists('progress_done', $payload)
+                ? max(0, (int)$payload['progress_done'])
+                : (int)($existing['progress_done'] ?? 0),
+            'progress_total' => array_key_exists('progress_total', $payload)
+                ? max(0, (int)$payload['progress_total'])
+                : (int)($existing['progress_total'] ?? 0),
+            'progress_title' => array_key_exists('progress_title', $payload)
+                ? mb_substr(trim((string)$payload['progress_title']), 0, 160)
+                : (string)($existing['progress_title'] ?? ''),
+            'progress_eta' => array_key_exists('progress_eta', $payload)
+                ? mb_substr(trim((string)$payload['progress_eta']), 0, 80)
+                : (string)($existing['progress_eta'] ?? ''),
+            'updated_at' => date('Y-m-d H:i:s')
+        ];
+
+        setSetting($db, userSettingKey($userId, 'vault_sync_state'), json_encode($cleanState, JSON_UNESCAPED_UNICODE));
+        if (!empty($payload['bump_settings'])) {
+            bumpSyncVersion($db, $userId, 'settings');
+        }
+        jsonResponse(['success' => true, 'state' => $cleanState]);
+        break;
+
     case 'get_animes':
         $db = getDB();
         $userId = requireAuth();
@@ -3275,6 +3392,107 @@ GRAPHQL;
             'done' => $remaining === 0,
             'remaining' => $remaining
         ]);
+        break;
+
+    case 'sync_waifu_character_links':
+        $db = getDB();
+        $userId = requireAuth($db);
+        ensureWaifuGalleryTable($db);
+        $rawBody = file_get_contents('php://input');
+        $payload = json_decode($rawBody ?: '{}', true);
+        $items = is_array($payload['items'] ?? null) ? array_slice($payload['items'], 0, 50) : [];
+        if (!$items) {
+            jsonResponse(['success' => true, 'updated' => []]);
+        }
+
+        $stmtFindW = $db->prepare("SELECT id, anime_asal, pict_path, official_pict_url FROM waifus WHERE id = ? AND user_id = ? LIMIT 1");
+        $stmtUpdW = $db->prepare("UPDATE waifus SET anime_asal = ?, pict_path = ?, official_pict_url = ? WHERE id = ? AND user_id = ?");
+        $stmtGetGallery = $db->prepare("SELECT id, image_path FROM waifu_gallery WHERE waifu_id = ? ORDER BY id ASC");
+        $stmtUpdGallery = $db->prepare("UPDATE waifu_gallery SET image_path = ? WHERE id = ?");
+        $stmtDelGallery = $db->prepare("DELETE FROM waifu_gallery WHERE id = ?");
+        $stmtInsGallery = $db->prepare("INSERT INTO waifu_gallery (waifu_id, image_path) VALUES (?, ?)");
+        $updatedRows = [];
+
+        foreach ($items as $item) {
+            $wid = (int)($item['id'] ?? 0);
+            if ($wid <= 0) continue;
+            $stmtFindW->execute([$wid, $userId]);
+            $row = $stmtFindW->fetch();
+            if (!$row) continue;
+
+            $curOrigin = trim((string)($row['anime_asal'] ?? ''));
+            $curPict = trim((string)($row['pict_path'] ?? ''));
+            $curOfficial = trim((string)($row['official_pict_url'] ?? ''));
+            $newOrigin = trim((string)($item['anime_asal'] ?? ''));
+            $newOfficial = trim((string)($item['official_pict_url'] ?? ''));
+
+            $finalOrigin = $curOrigin;
+            if ($newOrigin !== '' && ($curOrigin === '' || strcasecmp($curOrigin, 'Unknown Origin') === 0)) {
+                $finalOrigin = $newOrigin;
+            }
+
+            $finalOfficial = $curOfficial;
+            $finalPict = $curPict;
+            $isCustomLocalPict = ($curPict !== '' && !str_starts_with($curPict, 'http') && !str_contains($curPict, 'dicebear.com'));
+            $isValidRemoteOfficial = ($newOfficial !== '' && str_starts_with($newOfficial, 'http') && !str_contains($newOfficial, 'dicebear.com'));
+            if ($isValidRemoteOfficial) {
+                $finalOfficial = $newOfficial;
+                if (!$isCustomLocalPict) {
+                    $finalPict = $newOfficial;
+                }
+            }
+
+            $waifuChanged = ($finalOrigin !== $curOrigin || $finalPict !== $curPict || $finalOfficial !== $curOfficial);
+            if ($waifuChanged) {
+                $stmtUpdW->execute([$finalOrigin, $finalPict, $finalOfficial, $wid, $userId]);
+            }
+
+            $galleryChanged = false;
+            if ($isValidRemoteOfficial && ($waifuChanged || !empty($item['sync_gallery']))) {
+                $stmtGetGallery->execute([$wid]);
+                $gRows = $stmtGetGallery->fetchAll();
+                $hasNewGallery = false;
+                $staleHttpIds = [];
+                foreach ($gRows as $gRow) {
+                    $gp = trim((string)($gRow['image_path'] ?? ''));
+                    if ($gp === $newOfficial) {
+                        $hasNewGallery = true;
+                    } elseif ($gp !== '' && str_starts_with($gp, 'http')) {
+                        // Hanya sinkronkan entri URL eksternal bawaan API; upload lokal (uploads/) tetap aman.
+                        $staleHttpIds[] = (int)$gRow['id'];
+                    }
+                }
+
+                if (!empty($staleHttpIds)) {
+                    if (!$hasNewGallery) {
+                        $firstId = array_shift($staleHttpIds);
+                        $stmtUpdGallery->execute([$newOfficial, $firstId]);
+                        $galleryChanged = true;
+                    }
+                    foreach ($staleHttpIds as $delId) {
+                        $stmtDelGallery->execute([$delId]);
+                        $galleryChanged = true;
+                    }
+                } elseif (!$hasNewGallery) {
+                    $stmtInsGallery->execute([$wid, $newOfficial]);
+                    $galleryChanged = true;
+                }
+            }
+
+            if ($waifuChanged || $galleryChanged) {
+                $updatedRows[] = [
+                    'id' => $wid,
+                    'anime_asal' => $finalOrigin,
+                    'pict_path' => $finalPict,
+                    'official_pict_url' => $finalOfficial
+                ];
+            }
+        }
+
+        if ($updatedRows !== []) {
+            bumpSyncVersion($db, $userId, 'waifu');
+        }
+        jsonResponse(['success' => true, 'updated' => $updatedRows]);
         break;
 
     default:

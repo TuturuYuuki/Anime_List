@@ -390,6 +390,9 @@ function selectAnimeFromAPI(index) {
 
     document.getElementById('anime-judul').value = data.title;
     document.getElementById('anime-eps-total').value = data.episodes || 0;
+    if (typeof window.syncAnimeEpisodeLimit === 'function') {
+        window.syncAnimeEpisodeLimit();
+    }
     document.getElementById('anime-gambar-url').value = data.images.jpg.image_url;
 
     const genres = data.genres ? data.genres.map(g => g.name).join(', ') : '';
@@ -530,8 +533,40 @@ async function selectWaifuFromAPI(index) {
         const data = json.data;
 
         // Cek Anime, jika kosong cek Manga (banyak karakter game ada di entri Manga/VN)
+        const sequelsWrap = document.getElementById('waifu-anime-sequels-wrap');
+        if (sequelsWrap) {
+            sequelsWrap.innerHTML = '';
+            sequelsWrap.classList.add('hidden');
+        }
         if (data.anime && data.anime.length > 0) {
-            document.getElementById('waifu-anime').value = data.anime[0].anime.title;
+            const seenTitles = new Set();
+            const uniqueTitles = [];
+            data.anime.forEach((entry) => {
+                const title = String(entry?.anime?.title || '').trim();
+                if (!title) return;
+                const key = title.toLowerCase();
+                if (seenTitles.has(key)) return;
+                seenTitles.add(key);
+                uniqueTitles.push(title);
+            });
+
+            let joined = '';
+            for (const t of uniqueTitles) {
+                const candidate = joined ? `${joined} • ${t}` : t;
+                if (candidate.length > 220) break;
+                joined = candidate;
+            }
+            document.getElementById('waifu-anime').value = joined || data.anime[0].anime.title;
+
+            if (sequelsWrap && uniqueTitles.length > 1) {
+                sequelsWrap.innerHTML = uniqueTitles.slice(0, 6).map((t) => {
+                    const span = document.createElement('span');
+                    span.className = 'lg-glass-chip det-genre-chip';
+                    span.textContent = t;
+                    return span.outerHTML;
+                }).join('');
+                sequelsWrap.classList.remove('hidden');
+            }
         } else if (data.manga && data.manga.length > 0) {
             document.getElementById('waifu-anime').value = data.manga[0].manga.title;
         }

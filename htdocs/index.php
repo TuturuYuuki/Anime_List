@@ -169,7 +169,10 @@
             position: absolute;
             top: calc(100% + 10px);
             right: 0;
-            min-width: 220px;
+            width: 242px !important;
+            min-width: 0 !important;
+            max-width: calc(100vw - 24px) !important;
+            max-height: calc(100dvh - 88px);
             padding: 10px;
             border-radius: 16px;
             border: 1px solid rgba(167, 139, 250, 0.3);
@@ -198,6 +201,8 @@
             opacity: 1;
             visibility: visible;
             pointer-events: auto;
+            overflow-y: auto;
+            scrollbar-width: thin;
             clip-path: inset(0 0 0 0 round 16px);
             filter: blur(0);
             transform: translateY(0) scaleX(1) scaleY(1);
@@ -245,9 +250,9 @@
             border: 1px solid rgba(255, 255, 255, 0.14);
             background: rgba(255, 255, 255, 0.04);
             color: #e9ddff;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
-            padding: 9px 12px;
+            padding: 7px 11px;
             transition: all 0.2s ease;
             opacity: 0;
             transform: translateY(-6px);
@@ -833,18 +838,17 @@
 
         body.theme-light .modern-switcher,
         body.theme-light .modern-filter-switcher {
-            background: rgba(255, 255, 255, 0.86) !important;
-            border-color: rgba(203, 213, 225, 0.72) !important;
+            background: var(--pill-track-bg, var(--control-bg)) !important;
+            border-color: var(--border-glass) !important;
             box-shadow:
-                0 12px 30px rgba(148, 163, 184, 0.14),
-                inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+                var(--shadow-glass) !important;
         }
 
         body.theme-light .modern-switcher label,
         body.theme-light .modern-filter-switcher label,
         body.theme-light .modern-switcher .text,
         body.theme-light .modern-filter-switcher .text {
-            color: #64748b !important;
+            color: var(--text-soft) !important;
             text-shadow: none !important;
         }
 
@@ -852,16 +856,14 @@
         body.theme-light .modern-filter-switcher label:has(input:checked),
         body.theme-light .modern-switcher label:has(input:checked) .text,
         body.theme-light .modern-filter-switcher label:has(input:checked) .text {
-            color: #7c3aed !important;
+            color: var(--text-main) !important;
         }
 
         body.theme-light .modern-switcher .layer,
         body.theme-light .modern-filter-switcher .layer {
-            background: linear-gradient(135deg, rgba(237, 233, 254, 0.96), rgba(248, 250, 252, 0.92)) !important;
-            border-color: rgba(226, 232, 240, 0.96) !important;
-            box-shadow:
-                0 10px 24px rgba(167, 139, 250, 0.18),
-                inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+            background: var(--control-layer) !important;
+            border-color: var(--control-layer-border) !important;
+            box-shadow: var(--pill-rest-shadow) !important;
         }
 
         body.theme-light #anime-sub-controls .glass-input,
@@ -1251,16 +1253,11 @@
         body.theme-dark .modern-switcher,
         body.theme-dark .modern-filter-switcher,
         body.theme-dark .bottom-nav-switcher {
-            /* Background dikurangi kepekatannya (Opacity 55% - 40%) */
-            background: linear-gradient(145deg, rgba(8, 10, 18, 0.55), rgba(15, 10, 30, 0.4)) !important;
-            border-color: rgba(255, 255, 255, 0.15) !important;
+            background: var(--pill-track-bg, linear-gradient(145deg, rgba(16, 20, 32, 0.78), rgba(10, 14, 24, 0.72))) !important;
+            border-color: var(--pill-track-border, rgba(255, 255, 255, 0.16)) !important;
             backdrop-filter: blur(24px) saturate(160%) !important;
-            /* Saturasi warna belakang dinaikkan */
             -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
-            box-shadow:
-                0 12px 36px rgba(0, 0, 0, 0.6),
-                inset 0 1px 0.5px rgba(255, 255, 255, 0.12) !important;
-            /* Efek "rim light" di pinggiran atas */
+            box-shadow: var(--shadow-glass) !important;
         }
 
         body.theme-dark .glass-card,
@@ -1283,30 +1280,25 @@
         }
 
         body.theme-dark .bottom-nav-switcher {
-            background: rgba(0, 0, 0, 0.42) !important;
-            border: 1px solid rgba(148, 163, 184, 0.35) !important;
-            box-shadow:
-                0 16px 38px rgba(0, 0, 0, 0.48),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1),
-                inset 0 -1px 0 rgba(0, 0, 0, 0.32) !important;
-            backdrop-filter: blur(24px) saturate(145%) !important;
-            -webkit-backdrop-filter: blur(24px) saturate(145%) !important;
+            background: var(--bnav-bg, rgba(16, 20, 32, 0.78)) !important;
+            border: 1px solid var(--border-glass, rgba(255, 255, 255, 0.16)) !important;
+            box-shadow: var(--shadow-glass) !important;
+            backdrop-filter: blur(24px) saturate(160%) !important;
+            -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
         }
 
         body.theme-dark .bottom-nav-switcher label {
-            color: rgba(226, 232, 240, 0.6);
+            color: var(--bnav-text, rgba(226, 232, 240, 0.6));
         }
 
         body.theme-dark .bottom-nav-switcher label:has(input:checked) {
-            color: #f8fafc;
+            color: var(--bnav-active, #f8fafc);
         }
 
         body.theme-dark .bottom-nav-switcher .bnav-layer {
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.74));
-            border: 1px solid rgba(148, 163, 184, 0.4);
-            box-shadow:
-                0 10px 24px -8px rgba(2, 6, 23, 0.8),
-                inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            background: var(--bnav-layer);
+            border: 1px solid var(--control-layer-border);
+            box-shadow: var(--pill-rest-shadow);
         }
 
         /* --- MODERN SWITCHER (Adaptasi dari contoh.txt) --- */
@@ -1381,13 +1373,287 @@
             left: 50%;
         }
 
-        /* Animasi Membal (Squish) dari trackPrevious di contoh.txt */
-        .modern-switcher[c-previous="1"]:has(label:nth-child(2) input:checked) .layer {
-            animation: slideRight 0.26s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        /* 3-Tab Switcher untuk Kontrol Anime (Urutan / Status / Genre) */
+        #switcher-anime.modern-switcher-3 {
+            grid-template-columns: repeat(3, 1fr);
+            min-width: 0;
         }
 
-        .modern-switcher[c-previous="2"]:has(label:nth-child(1) input:checked) .layer {
-            animation: slideLeft 0.26s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        @media (min-width: 640px) {
+            #switcher-anime.modern-switcher-3 {
+                min-width: 320px;
+            }
+        }
+
+        @media (max-width: 639px) {
+            #switcher-anime.modern-switcher-3 label {
+                padding: 8px 6px;
+            }
+        }
+
+        #switcher-anime.modern-switcher-3 .layer {
+            width: calc(33.333% - 4px);
+        }
+
+        #switcher-anime.modern-switcher-3:has(label:nth-child(1) input:checked) .layer {
+            left: 4px;
+        }
+
+        #switcher-anime.modern-switcher-3:has(label:nth-child(2) input:checked) .layer {
+            left: calc(33.333% + 2px);
+        }
+
+        #switcher-anime.modern-switcher-3:has(label:nth-child(3) input:checked) .layer {
+            left: calc(66.666% - 2px);
+        }
+
+        /* Multi-select Genre Filter Strip & Detail Chips */
+        .anime-genre-strip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 2px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-x;
+        }
+
+        .anime-genre-strip::-webkit-scrollbar {
+            display: none;
+        }
+
+        @media (min-width: 640px) {
+            .anime-genre-strip {
+                flex-wrap: wrap;
+                overflow-x: visible;
+            }
+        }
+
+        .anime-genre-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .anime-genre-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 2px 4px 6px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .anime-genre-reset-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--pill-track-border, var(--border-subtle));
+            background: var(--pill-track-bg, var(--input-bg));
+            color: var(--text-soft);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            transition: transform 0.16s var(--lg-spring), background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .anime-genre-reset-btn:active {
+            transform: scale(0.95);
+        }
+
+        #anime-sub-controls .anime-genre-reset-btn,
+        #anime-sub-controls .anime-genre-pill {
+            background: var(--pill-track-bg, var(--input-bg)) !important;
+            border-color: var(--pill-track-border, var(--border-subtle)) !important;
+            color: rgba(216, 180, 254, 0.72) !important;
+            box-shadow: var(--pill-rest-shadow) !important;
+        }
+
+        #anime-sub-controls .anime-genre-reset-btn.is-active,
+        #anime-sub-controls .anime-genre-pill.is-active {
+            background: var(--control-layer) !important;
+            border-color: rgba(196, 181, 253, 0.75) !important;
+            color: #ffffff !important;
+            box-shadow: var(--pill-caustic-shadow) !important;
+        }
+
+        body.theme-light #anime-sub-controls .anime-genre-reset-btn,
+        body.theme-light #anime-sub-controls .anime-genre-pill {
+            background: rgba(255, 255, 255, 0.88) !important;
+            border-color: rgba(15, 23, 42, 0.14) !important;
+            color: rgba(100, 116, 139, 0.85) !important;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+        }
+
+        body.theme-light #anime-sub-controls .anime-genre-reset-btn.is-active,
+        body.theme-light #anime-sub-controls .anime-genre-pill.is-active {
+            background: var(--control-layer) !important;
+            border-color: rgba(15, 23, 42, 0.42) !important;
+            color: #0f172a !important;
+            box-shadow: var(--pill-caustic-shadow) !important;
+        }
+
+        body.theme-dark #anime-sub-controls .anime-genre-reset-btn,
+        body.theme-dark #anime-sub-controls .anime-genre-pill {
+            background: rgba(12, 14, 22, 0.80) !important;
+            border-color: rgba(148, 163, 184, 0.18) !important;
+            color: rgba(148, 163, 184, 0.82) !important;
+            box-shadow: var(--pill-rest-shadow) !important;
+        }
+
+        body.theme-dark #anime-sub-controls .anime-genre-reset-btn.is-active,
+        body.theme-dark #anime-sub-controls .anime-genre-pill.is-active {
+            background: var(--control-layer) !important;
+            border-color: rgba(255, 255, 255, 0.52) !important;
+            color: #ffffff !important;
+            box-shadow: var(--pill-caustic-shadow) !important;
+        }
+
+        .stats-line-card {
+            padding: 12px;
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            background: var(--input-bg);
+        }
+
+        .stats-line-node {
+            cursor: pointer;
+        }
+
+        .stats-line-node .node-dot {
+            transition: r 0.18s ease, stroke-width 0.18s ease;
+        }
+
+        .stats-line-node:hover .node-dot {
+            r: 7.5;
+            stroke-width: 3;
+        }
+
+        .stats-line-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--border-subtle);
+            background: var(--pill-track-bg, var(--input-bg));
+            color: var(--text-main);
+            font-size: 10.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s var(--lg-spring), border-color 0.2s ease;
+        }
+
+        .stats-line-chip:hover {
+            border-color: var(--control-layer-border);
+            transform: translateY(-1px);
+        }
+
+        .anime-genre-pill {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--pill-track-border, var(--border-subtle));
+            background: var(--pill-track-bg, var(--input-bg));
+            color: var(--text-soft);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            cursor: pointer;
+            box-shadow: var(--pill-rest-shadow);
+            transition: transform 0.16s var(--lg-spring), background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .anime-genre-pill:active {
+            transform: scale(0.95);
+        }
+
+        .det-genre-chip {
+            padding: 3px 9px;
+            font-size: 0.64rem !important;
+            letter-spacing: 0.04em !important;
+            text-transform: none !important;
+        }
+
+        /* Animasi Membal (Squish) halus seirama navbar (2 tab & 3 tab) */
+        .modern-switcher:not(.modern-switcher-3):not(.lg-drag-snap):not(.is-dragging)[c-previous="1"]:has(label:nth-child(2) input:checked) .layer {
+            animation: slideRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .modern-switcher:not(.modern-switcher-3):not(.lg-drag-snap):not(.is-dragging)[c-previous="2"]:has(label:nth-child(1) input:checked) .layer {
+            animation: slideLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        #switcher-anime.modern-switcher-3:not(.lg-drag-snap):not(.is-dragging)[c-previous="1"]:has(label:nth-child(2) input:checked) .layer {
+            animation: slideAnime1to2 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        #switcher-anime.modern-switcher-3:not(.lg-drag-snap):not(.is-dragging)[c-previous="2"]:has(label:nth-child(3) input:checked) .layer {
+            animation: slideAnime2to3 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        #switcher-anime.modern-switcher-3:not(.lg-drag-snap):not(.is-dragging)[c-previous="1"]:has(label:nth-child(3) input:checked) .layer {
+            animation: slideAnime1to3 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        #switcher-anime.modern-switcher-3:not(.lg-drag-snap):not(.is-dragging)[c-previous="2"]:has(label:nth-child(1) input:checked) .layer {
+            animation: slideAnime2to1 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        #switcher-anime.modern-switcher-3:not(.lg-drag-snap):not(.is-dragging)[c-previous="3"]:has(label:nth-child(2) input:checked) .layer {
+            animation: slideAnime3to2 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        #switcher-anime.modern-switcher-3:not(.lg-drag-snap):not(.is-dragging)[c-previous="3"]:has(label:nth-child(1) input:checked) .layer {
+            animation: slideAnime3to1 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes slideAnime1to2 {
+            0% { left: 4px; width: calc(33.333% - 4px); }
+            45% { left: 10%; width: calc(49% - 4px); }
+            100% { left: calc(33.333% + 2px); width: calc(33.333% - 4px); }
+        }
+
+        @keyframes slideAnime2to3 {
+            0% { left: calc(33.333% + 2px); width: calc(33.333% - 4px); }
+            45% { left: 42%; width: calc(49% - 4px); }
+            100% { left: calc(66.666% - 2px); width: calc(33.333% - 4px); }
+        }
+
+        @keyframes slideAnime1to3 {
+            0% { left: 4px; width: calc(33.333% - 4px); }
+            45% { left: 16%; width: calc(60% - 4px); }
+            100% { left: calc(66.666% - 2px); width: calc(33.333% - 4px); }
+        }
+
+        @keyframes slideAnime2to1 {
+            0% { left: calc(33.333% + 2px); width: calc(33.333% - 4px); }
+            45% { left: 12%; width: calc(49% - 4px); }
+            100% { left: 4px; width: calc(33.333% - 4px); }
+        }
+
+        @keyframes slideAnime3to2 {
+            0% { left: calc(66.666% - 2px); width: calc(33.333% - 4px); }
+            45% { left: 41%; width: calc(49% - 4px); }
+            100% { left: calc(33.333% + 2px); width: calc(33.333% - 4px); }
+        }
+
+        @keyframes slideAnime3to1 {
+            0% { left: calc(66.666% - 2px); width: calc(33.333% - 4px); }
+            45% { left: 22%; width: calc(60% - 4px); }
+            100% { left: 4px; width: calc(33.333% - 4px); }
         }
 
         @keyframes slideRight {
@@ -1396,9 +1662,9 @@
                 width: calc(50% - 4px);
             }
 
-            50% {
-                left: 4px;
-                width: calc(100% - 8px);
+            45% {
+                left: 16%;
+                width: calc(66% - 4px);
             }
 
             100% {
@@ -1413,9 +1679,9 @@
                 width: calc(50% - 4px);
             }
 
-            50% {
-                left: 4px;
-                width: calc(100% - 8px);
+            45% {
+                left: 18%;
+                width: calc(66% - 4px);
             }
 
             100% {
@@ -2617,7 +2883,58 @@
 
         .glass-input-search {
             padding-left: 2.75rem !important;
-            /* pl-11 setara 44px */
+            padding-right: 2.75rem !important;
+            /* pl-11 setara 44px, pr untuk tombol clear pill */
+        }
+
+        .search-clear-pill {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 900;
+            line-height: 1;
+            border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.22));
+            background: var(--pill-bg, rgba(255, 255, 255, 0.14));
+            color: var(--text-main, #ffffff) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(0, 0, 0, 0.22);
+            cursor: pointer;
+            z-index: 5;
+            transition: transform 0.16s ease, background 0.18s ease, opacity 0.18s ease, border-color 0.18s ease;
+        }
+
+        .search-clear-pill:hover {
+            background: rgba(255, 255, 255, 0.24);
+            border-color: rgba(255, 255, 255, 0.42);
+            transform: translateY(-50%) scale(1.06);
+        }
+
+        .search-clear-pill:active {
+            transform: translateY(-50%) scale(0.92);
+        }
+
+        .search-clear-pill.hidden {
+            display: none !important;
+        }
+
+        body.theme-light .search-clear-pill {
+            background: rgba(15, 23, 42, 0.08) !important;
+            border-color: rgba(15, 23, 42, 0.16) !important;
+            color: #334155 !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+        }
+
+        body.theme-light .search-clear-pill:hover {
+            background: rgba(15, 23, 42, 0.15) !important;
+            border-color: rgba(15, 23, 42, 0.28) !important;
+            color: #0f172a !important;
         }
 
         .dropdown-item {
@@ -3798,14 +4115,14 @@
             isolation: isolate;
         }
 
-        /* Edge collision: kapsul deform seperti balon ketabrak, lalu kembali */
+        /* Edge collision: kapsul deform lembut seperti air menyentuh dinding, lalu kembali */
         .bottom-nav-switcher.hit-edge-left .bnav-layer {
-            animation: bnavBalloonHitLeft 0.76s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation: bnavBalloonHitLeft 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
             transform-origin: left center;
         }
 
         .bottom-nav-switcher.hit-edge-right .bnav-layer {
-            animation: bnavBalloonHitRight 0.76s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation: bnavBalloonHitRight 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
             transform-origin: right center;
         }
 
@@ -3837,175 +4154,41 @@
             left: calc(66.666% - 2px);
         }
 
-        /* Squish animations - Membuat transisi terasa "Liquid" */
-        .bottom-nav-switcher[data-prev="1"]:has(label:nth-child(2) input:checked) .bnav-layer {
-            animation: fabSlide12 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-
-        .bottom-nav-switcher[data-prev="1"]:has(label:nth-child(3) input:checked) .bnav-layer {
-            animation: fabSlide13 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-
-        .bottom-nav-switcher[data-prev="2"]:has(label:nth-child(1) input:checked) .bnav-layer {
-            animation: fabSlide21 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-
-        .bottom-nav-switcher[data-prev="2"]:has(label:nth-child(3) input:checked) .bnav-layer {
-            animation: fabSlide23 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-
-        .bottom-nav-switcher[data-prev="3"]:has(label:nth-child(1) input:checked) .bnav-layer {
-            animation: fabSlide31 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-
+        /* Continuous silky liquid flow across slots (tanpa patah/membesar di tengah B) */
+        .bottom-nav-switcher[data-prev="1"]:has(label:nth-child(2) input:checked) .bnav-layer,
+        .bottom-nav-switcher[data-prev="1"]:has(label:nth-child(3) input:checked) .bnav-layer,
+        .bottom-nav-switcher[data-prev="2"]:has(label:nth-child(1) input:checked) .bnav-layer,
+        .bottom-nav-switcher[data-prev="2"]:has(label:nth-child(3) input:checked) .bnav-layer,
+        .bottom-nav-switcher[data-prev="3"]:has(label:nth-child(1) input:checked) .bnav-layer,
         .bottom-nav-switcher[data-prev="3"]:has(label:nth-child(2) input:checked) .bnav-layer {
-            animation: fabSlide32 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-
-        @keyframes fabSlide12 {
-            0% {
-                left: 6px;
-                width: calc(33.333% - 4px);
-            }
-
-            45% {
-                left: 6px;
-                width: calc(66.666% - 4px);
-            }
-
-            100% {
-                left: calc(33.333% + 2px);
-                width: calc(33.333% - 4px);
-            }
-        }
-
-        @keyframes fabSlide13 {
-            0% {
-                left: 6px;
-                width: calc(33.333% - 4px);
-            }
-
-            45% {
-                left: 6px;
-                width: calc(100% - 14px);
-            }
-
-            100% {
-                left: calc(66.666% - 2px);
-                width: calc(33.333% - 4px);
-            }
-        }
-
-        @keyframes fabSlide21 {
-            0% {
-                left: calc(33.333% + 2px);
-                width: calc(33.333% - 4px);
-            }
-
-            45% {
-                left: 6px;
-                width: calc(33.333% * 2 - 4px);
-            }
-
-            100% {
-                left: 6px;
-                width: calc(33.333% - 4px);
-            }
-        }
-
-        @keyframes fabSlide23 {
-            0% {
-                left: calc(33.333% + 2px);
-                width: calc(33.333% - 4px);
-            }
-
-            45% {
-                left: calc(33.333% + 2px);
-                width: calc(66.666% - 10px);
-            }
-
-            100% {
-                left: calc(66.666% - 2px);
-                width: calc(33.333% - 4px);
-            }
-        }
-
-        @keyframes fabSlide31 {
-            0% {
-                left: calc(66.666% - 2px);
-                width: calc(33.333% - 4px);
-            }
-
-            45% {
-                left: 8px;
-                width: calc(100% - 14px);
-            }
-
-            100% {
-                left: 6px;
-                width: calc(33.333% - 4px);
-            }
-        }
-
-        @keyframes fabSlide32 {
-            0% {
-                left: calc(66.666% - 2px);
-                width: calc(33.333% - 4px);
-            }
-
-            45% {
-                left: calc(33.333% + 2px);
-                width: calc(66.666% - 10px);
-            }
-
-            100% {
-                left: calc(33.333% + 2px);
-                width: calc(33.333% - 4px);
-            }
+            animation: none;
         }
 
         @keyframes bnavBalloonHitLeft {
             0% {
                 transform: translateZ(0) translateX(0) scale(1, 1);
                 border-radius: 34px;
-                box-shadow:
-                    0 8px 20px -4px rgba(124, 58, 237, 0.4),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.3);
             }
 
-            20% {
-                transform: translateZ(0) translateX(-7px) scale(1.22, 0.8);
-                border-top-left-radius: 14px;
-                border-bottom-left-radius: 14px;
-                border-top-right-radius: 46px;
-                border-bottom-right-radius: 46px;
-                box-shadow:
-                    0 12px 24px -3px rgba(124, 58, 237, 0.5),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+            28% {
+                transform: translateZ(0) translateX(-4px) scale(1.1, 0.91);
+                border-top-left-radius: 18px;
+                border-bottom-left-radius: 18px;
+                border-top-right-radius: 40px;
+                border-bottom-right-radius: 40px;
             }
 
-            42% {
-                transform: translateZ(0) translateX(3px) scale(0.88, 1.14);
-                border-top-left-radius: 44px;
-                border-bottom-left-radius: 44px;
-                border-top-right-radius: 20px;
-                border-bottom-right-radius: 20px;
-            }
-
-            62% {
-                transform: translateZ(0) translateX(-1px) scale(1.04, 0.98);
-                border-top-left-radius: 30px;
-                border-bottom-left-radius: 30px;
-                border-top-right-radius: 36px;
-                border-bottom-right-radius: 36px;
+            60% {
+                transform: translateZ(0) translateX(2px) scale(0.95, 1.06);
+                border-top-left-radius: 38px;
+                border-bottom-left-radius: 38px;
+                border-top-right-radius: 26px;
+                border-bottom-right-radius: 26px;
             }
 
             100% {
                 transform: translateZ(0) translateX(0) scale(1, 1);
                 border-radius: 34px;
-                box-shadow:
-                    0 8px 20px -4px rgba(124, 58, 237, 0.4),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.3);
             }
         }
 
@@ -4013,44 +4196,27 @@
             0% {
                 transform: translateZ(0) translateX(0) scale(1, 1);
                 border-radius: 34px;
-                box-shadow:
-                    0 8px 20px -4px rgba(124, 58, 237, 0.4),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.3);
             }
 
-            20% {
-                transform: translateZ(0) translateX(7px) scale(1.22, 0.8);
-                border-top-right-radius: 14px;
-                border-bottom-right-radius: 14px;
-                border-top-left-radius: 46px;
-                border-bottom-left-radius: 46px;
-                box-shadow:
-                    0 12px 24px -3px rgba(124, 58, 237, 0.5),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+            28% {
+                transform: translateZ(0) translateX(4px) scale(1.1, 0.91);
+                border-top-right-radius: 18px;
+                border-bottom-right-radius: 18px;
+                border-top-left-radius: 40px;
+                border-bottom-left-radius: 40px;
             }
 
-            42% {
-                transform: translateZ(0) translateX(-3px) scale(0.88, 1.14);
-                border-top-right-radius: 44px;
-                border-bottom-right-radius: 44px;
-                border-top-left-radius: 20px;
-                border-bottom-left-radius: 20px;
-            }
-
-            62% {
-                transform: translateZ(0) translateX(1px) scale(1.04, 0.98);
-                border-top-right-radius: 30px;
-                border-bottom-right-radius: 30px;
-                border-top-left-radius: 36px;
-                border-bottom-left-radius: 36px;
+            60% {
+                transform: translateZ(0) translateX(-2px) scale(0.95, 1.06);
+                border-top-right-radius: 38px;
+                border-bottom-right-radius: 38px;
+                border-top-left-radius: 26px;
+                border-bottom-left-radius: 26px;
             }
 
             100% {
                 transform: translateZ(0) translateX(0) scale(1, 1);
                 border-radius: 34px;
-                box-shadow:
-                    0 8px 20px -4px rgba(124, 58, 237, 0.4),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.3);
             }
         }
 
@@ -4879,6 +5045,13 @@
         :root {
             --lg-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
             --lg-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+            --lg-rim-angle: 135deg;
+        }
+
+        @property --lg-rim-angle {
+            syntax: '<angle>';
+            inherits: true;
+            initial-value: 135deg;
         }
 
         /* 1) MODE DEFAULT — Violet/Purple Identity (#0f0a1e) */
@@ -4913,8 +5086,33 @@
             --input-border: rgba(196, 181, 253, 0.26);
             --placeholder: rgba(196, 181, 253, 0.56);
             --control-bg: rgba(34, 21, 64, 0.66);
-            --control-layer: linear-gradient(145deg, rgba(167, 139, 250, 0.32), rgba(236, 72, 153, 0.20));
-            --control-layer-border: rgba(221, 214, 254, 0.38);
+            --control-layer: linear-gradient(145deg, rgba(167, 139, 250, 0.32), rgba(139, 92, 246, 0.16));
+            --control-layer-border: rgba(167, 139, 250, 0.42);
+            --pill-track-bg: rgba(30, 18, 58, 0.72);
+            --pill-track-border: rgba(196, 181, 253, 0.24);
+            --pill-active-bg: linear-gradient(145deg, rgba(167, 139, 250, 0.20), rgba(124, 58, 237, 0.08));
+            --pill-active-border: rgba(167, 139, 250, 0.62);
+            --pill-rest-shadow:
+                0 6px 16px rgba(10, 5, 28, 0.32),
+                inset 0 1.5px 1px rgba(196, 181, 253, 0.32),
+                inset 0 -1px 1px rgba(124, 58, 237, 0.24);
+            --pill-caustic-shadow:
+                inset 0 1.5px 1.5px rgba(196, 181, 253, 0.56),
+                inset 0 -1.5px 2px rgba(139, 92, 246, 0.36),
+                inset 2px 0 4px rgba(167, 139, 250, 0.26),
+                inset -2px 0 4px rgba(124, 58, 237, 0.30),
+                0 10px 24px -6px rgba(10, 5, 28, 0.48);
+            --pill-rim-gradient: conic-gradient(
+                from var(--lg-rim-angle, 135deg) at 50% 50%,
+                rgba(196, 181, 253, 0.72) 0deg,
+                rgba(167, 139, 250, 0.42) 70deg,
+                rgba(139, 92, 246, 0.14) 155deg,
+                rgba(167, 139, 250, 0.46) 235deg,
+                rgba(196, 181, 253, 0.68) 310deg,
+                rgba(196, 181, 253, 0.72) 360deg
+            );
+            --pill-blob-bg: radial-gradient(circle at 30% 25%, rgba(196, 181, 253, 0.30), rgba(139, 92, 246, 0.20) 56%, transparent 86%);
+            --pill-cover-bg: linear-gradient(145deg, rgba(167, 139, 250, 0.16), rgba(124, 58, 237, 0.02));
             --btn-main-bg: linear-gradient(135deg, #9333ea 0%, #ec4899 100%);
             --btn-main-text: #ffffff;
             --btn-main-border: rgba(255, 255, 255, 0.28);
@@ -4931,7 +5129,7 @@
             --progress-fill: linear-gradient(90deg, #a855f7, #ec4899);
             --detail-fade: #160e2c;
             --bnav-bg: linear-gradient(145deg, rgba(30, 18, 58, 0.84), rgba(16, 10, 34, 0.78));
-            --bnav-layer: linear-gradient(145deg, rgba(167, 139, 250, 0.34), rgba(236, 72, 153, 0.22));
+            --bnav-layer: var(--control-layer);
             --bnav-text: rgba(221, 214, 254, 0.72);
             --bnav-active: #ffffff;
             --switch-bg: rgba(255, 255, 255, 0.11);
@@ -4970,8 +5168,33 @@
             --input-border: rgba(15, 23, 42, 0.14);
             --placeholder: #64748b;
             --control-bg: rgba(255, 255, 255, 0.86);
-            --control-layer: linear-gradient(145deg, #ffffff, #f8fafc);
-            --control-layer-border: rgba(15, 23, 42, 0.11);
+            --control-layer: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(248, 250, 252, 0.82));
+            --control-layer-border: rgba(15, 23, 42, 0.12);
+            --pill-track-bg: rgba(241, 245, 252, 0.84);
+            --pill-track-border: rgba(15, 23, 42, 0.10);
+            --pill-active-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.52), rgba(241, 245, 252, 0.28));
+            --pill-active-border: rgba(255, 255, 255, 0.98);
+            --pill-rest-shadow:
+                0 6px 16px rgba(15, 23, 42, 0.09),
+                inset 0 1.5px 1px #ffffff,
+                inset 0 -1px 1px rgba(148, 163, 184, 0.16);
+            --pill-caustic-shadow:
+                inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98),
+                inset 0 -1.5px 2px rgba(148, 163, 184, 0.28),
+                inset 2px 0 4px rgba(255, 255, 255, 0.72),
+                inset -2px 0 4px rgba(203, 213, 225, 0.34),
+                0 10px 22px -6px rgba(15, 23, 42, 0.14);
+            --pill-rim-gradient: conic-gradient(
+                from var(--lg-rim-angle, 135deg) at 50% 50%,
+                rgba(255, 255, 255, 1) 0deg,
+                rgba(255, 255, 255, 0.75) 65deg,
+                rgba(148, 163, 184, 0.26) 160deg,
+                rgba(255, 255, 255, 0.65) 245deg,
+                rgba(255, 255, 255, 0.98) 315deg,
+                rgba(255, 255, 255, 1) 360deg
+            );
+            --pill-blob-bg: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.96), rgba(226, 232, 240, 0.42) 58%, transparent 88%);
+            --pill-cover-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.05));
             --btn-main-bg: linear-gradient(180deg, #181c28 0%, #090b11 100%);
             --btn-main-text: #f8fafc;
             --btn-main-border: #090b11;
@@ -4988,7 +5211,7 @@
             --progress-fill: linear-gradient(90deg, #0f172a, #475569);
             --detail-fade: #ffffff;
             --bnav-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.90), rgba(241, 245, 252, 0.82));
-            --bnav-layer: linear-gradient(145deg, #ffffff, #f1f5f9);
+            --bnav-layer: var(--control-layer);
             --bnav-text: #64748b;
             --bnav-active: #0f172a;
             --switch-bg: rgba(15, 23, 42, 0.07);
@@ -5026,9 +5249,34 @@
             --input-bg: rgba(255, 255, 255, 0.06);
             --input-border: rgba(255, 255, 255, 0.16);
             --placeholder: rgba(148, 163, 184, 0.78);
-            --control-bg: rgba(18, 22, 34, 0.74);
-            --control-layer: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
-            --control-layer-border: rgba(255, 255, 255, 0.30);
+            --control-bg: rgba(10, 12, 18, 0.78);
+            --control-layer: linear-gradient(145deg, rgba(30, 35, 48, 0.68), rgba(8, 10, 16, 0.74));
+            --control-layer-border: rgba(148, 163, 184, 0.22);
+            --pill-track-bg: rgba(8, 10, 16, 0.82);
+            --pill-track-border: rgba(148, 163, 184, 0.15);
+            --pill-active-bg: linear-gradient(145deg, rgba(28, 32, 44, 0.52), rgba(6, 8, 14, 0.60));
+            --pill-active-border: rgba(148, 163, 184, 0.38);
+            --pill-rest-shadow:
+                0 6px 16px rgba(0, 0, 0, 0.44),
+                inset 0 1.5px 1px rgba(148, 163, 184, 0.18),
+                inset 0 -1px 1px rgba(0, 0, 0, 0.36);
+            --pill-caustic-shadow:
+                inset 0 1.5px 1.5px rgba(148, 163, 184, 0.34),
+                inset 0 -1.5px 2px rgba(71, 85, 105, 0.26),
+                inset 2px 0 4px rgba(148, 163, 184, 0.18),
+                inset -2px 0 4px rgba(0, 0, 0, 0.50),
+                0 10px 24px -6px rgba(0, 0, 0, 0.64);
+            --pill-rim-gradient: conic-gradient(
+                from var(--lg-rim-angle, 135deg) at 50% 50%,
+                rgba(148, 163, 184, 0.46) 0deg,
+                rgba(100, 116, 139, 0.26) 70deg,
+                rgba(15, 23, 42, 0.12) 160deg,
+                rgba(100, 116, 139, 0.24) 240deg,
+                rgba(148, 163, 184, 0.42) 315deg,
+                rgba(148, 163, 184, 0.46) 360deg
+            );
+            --pill-blob-bg: radial-gradient(circle at 30% 25%, rgba(148, 163, 184, 0.18), rgba(30, 41, 59, 0.24) 56%, transparent 86%);
+            --pill-cover-bg: linear-gradient(145deg, rgba(148, 163, 184, 0.10), rgba(0, 0, 0, 0.16));
             --btn-main-bg: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
             --btn-main-text: #090b11;
             --btn-main-border: #ffffff;
@@ -5045,7 +5293,7 @@
             --progress-fill: linear-gradient(90deg, #f8fafc, #94a3b8);
             --detail-fade: #121622;
             --bnav-bg: linear-gradient(145deg, rgba(18, 22, 34, 0.82), rgba(11, 14, 22, 0.72));
-            --bnav-layer: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+            --bnav-layer: var(--control-layer);
             --bnav-text: rgba(203, 213, 225, 0.68);
             --bnav-active: #ffffff;
             --switch-bg: rgba(255, 255, 255, 0.11);
@@ -5164,7 +5412,7 @@
             box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22);
             backdrop-filter: blur(14px) saturate(160%);
             -webkit-backdrop-filter: blur(14px) saturate(160%);
-            overflow: hidden;
+            overflow: visible;
             flex-shrink: 0;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
@@ -5429,10 +5677,19 @@
             background: #ec4899;
         }
 
+        .stat-dot-amber {
+            background: #f59e0b;
+        }
+
+        .stat-dot-violet {
+            background: #8b5cf6;
+        }
+
         #page-dashboard #stat-total,
         #page-dashboard #stat-completed,
         #page-dashboard #stat-watching,
-        #page-dashboard #stat-waifus {
+        #page-dashboard #stat-waifus,
+        #page-dashboard #stat-episodes {
             font-family: 'Inter', sans-serif !important;
             font-variant-numeric: tabular-nums;
             font-size: clamp(1.85rem, 2.6vw, 2.35rem) !important;
@@ -5440,6 +5697,54 @@
             letter-spacing: -0.03em !important;
             color: var(--text-main) !important;
             line-height: 1 !important;
+        }
+
+        #page-dashboard #stat-top-genre {
+            font-family: 'Nunito', sans-serif !important;
+            font-size: clamp(1.15rem, 1.8vw, 1.48rem) !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.02em !important;
+            color: var(--text-main) !important;
+            line-height: 1.2 !important;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .stats-bar-track {
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--progress-track);
+            overflow: hidden;
+        }
+
+        .stats-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: var(--progress-fill);
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .stats-bar-row {
+            padding: 8px 10px;
+            border-radius: 14px;
+            border: 1px solid var(--border-subtle);
+            background: var(--input-bg);
+            cursor: pointer;
+            transition: transform 0.16s var(--lg-spring), border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .stats-bar-row:hover {
+            border-color: var(--control-layer-border);
+            transform: translateY(-1px);
+        }
+
+        .stats-ratio-card {
+            padding: 12px 14px;
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            background: var(--input-bg);
         }
 
         /* === DUAL BENTO & RECENT SHOWCASE === */
@@ -5566,6 +5871,14 @@
             -webkit-backdrop-filter: blur(12px) saturate(150%);
         }
 
+        .lg-index-chip {
+            padding: 3px 8px;
+            font-size: 0.6rem !important;
+            letter-spacing: 0.04em !important;
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+        }
+
         .lg-fav-orb {
             width: 32px;
             height: 32px;
@@ -5668,6 +5981,272 @@
             border: 1px solid var(--border-glass) !important;
             background: var(--control-bg) !important;
             overflow: hidden !important;
+        }
+
+        .modern-switcher,
+        .lg-dash-switch,
+        .bottom-nav-switcher,
+        .bottom-nav-bar,
+        #anime-sub-controls,
+        #waifu-sub-controls {
+            overflow: visible !important;
+        }
+
+        @media (min-width: 640px) {
+            #switcher-anime-status {
+                overflow: visible !important;
+            }
+        }
+
+        /* === iOS 26 LIQUID BUBBLE TOGGLE EFFECT (Buttery Smooth Slide + Pop-Out Droplet Lens) === */
+        :root {
+            --lg-slide-ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --lg-bubble-press-ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --lg-bubble-release-ease: cubic-bezier(0.22, 1.15, 0.36, 1);
+        }
+
+        .modern-switcher label,
+        .modern-filter-switcher label,
+        .bottom-nav-switcher label,
+        .lg-dash-switch-opt {
+            position: relative;
+            z-index: 20 !important;
+        }
+
+        .modern-switcher label,
+        .modern-filter-switcher label,
+        .lg-dash-switch-opt {
+            transition: color 0.26s ease, transform 0.22s var(--lg-slide-ease);
+        }
+
+        .modern-switcher label:active,
+        .modern-filter-switcher label:active,
+        .lg-dash-switch-opt:active {
+            transform: scale(0.95);
+        }
+
+        .modern-switcher .layer,
+        .modern-filter-switcher .layer,
+        .lg-dash-switch-thumb {
+            isolation: isolate;
+            z-index: 5;
+            scale: 1 1;
+            transform: translateZ(0);
+            transform-origin: center center;
+            transition:
+                left 0.36s var(--lg-slide-ease),
+                width 0.36s var(--lg-slide-ease),
+                scale 0.44s cubic-bezier(0.26, 1.34, 0.42, 1),
+                background 0.26s ease,
+                border-color 0.26s ease,
+                box-shadow 0.26s ease !important;
+        }
+
+        .bottom-nav-switcher .bnav-layer {
+            isolation: isolate;
+            z-index: 5;
+            scale: 1 1;
+            transform-origin: center center;
+            transition:
+                left 0.46s var(--lg-slide-ease),
+                width 0.46s var(--lg-slide-ease),
+                scale 0.56s cubic-bezier(0.26, 1.34, 0.42, 1),
+                background 0.28s ease,
+                border-color 0.28s ease,
+                box-shadow 0.28s ease !important;
+        }
+
+        .modern-switcher.is-bubble-active .layer,
+        .modern-filter-switcher.is-bubble-active .layer,
+        .lg-dash-switch.is-bubble-active .lg-dash-switch-thumb {
+            transition:
+                left 0.36s var(--lg-slide-ease),
+                width 0.36s var(--lg-slide-ease),
+                scale 0.44s cubic-bezier(0.26, 1.34, 0.42, 1),
+                background 0.24s ease,
+                border-color 0.24s ease,
+                box-shadow 0.24s ease !important;
+        }
+
+        .modern-switcher.lg-drag-snap .layer,
+        .lg-dash-switch.lg-drag-snap .lg-dash-switch-thumb,
+        .bottom-nav-switcher.lg-drag-snap .bnav-layer {
+            animation: none !important;
+        }
+
+        .lg-dash-switch-thumb {
+            background: var(--control-layer) !important;
+            border: 1px solid var(--control-layer-border) !important;
+        }
+
+        .lg-draggable-switcher.is-dragging .layer,
+        .lg-draggable-switcher.is-dragging .lg-dash-switch-thumb,
+        .bottom-nav-switcher.is-dragging .bnav-layer {
+            animation: none !important;
+            transition:
+                scale 0.32s var(--lg-slide-ease),
+                background 0.24s ease,
+                border-color 0.24s ease,
+                box-shadow 0.24s ease !important;
+        }
+
+        .lg-bubble-shadow,
+        .lg-bubble-liquids,
+        .lg-bubble-cover,
+        .lg-bubble-rim {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+        }
+
+        .lg-bubble-rim {
+            inset: -1px;
+            padding: 1.5px;
+            z-index: 6;
+            background: var(--pill-rim-gradient);
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.66;
+            transition: opacity 0.24s ease;
+        }
+
+        .modern-switcher:hover .lg-bubble-rim,
+        .modern-filter-switcher:hover .lg-bubble-rim,
+        .lg-dash-switch:hover .lg-bubble-rim,
+        .bottom-nav-switcher:hover .lg-bubble-rim,
+        .lg-theme-switch:hover .lg-bubble-rim,
+        .auth-tab-row:hover .lg-bubble-rim,
+        .is-bubble-active .lg-bubble-rim,
+        .is-dragging .lg-bubble-rim,
+        .press-bounce .lg-bubble-rim,
+        .hit-edge-left .lg-bubble-rim,
+        .hit-edge-right .lg-bubble-rim {
+            opacity: 1;
+        }
+
+        .lg-bubble-shadow {
+            opacity: 0;
+            z-index: 4;
+            box-shadow: var(--pill-caustic-shadow);
+            transition: opacity 0.26s ease-out;
+        }
+
+        .lg-bubble-liquids {
+            overflow: hidden;
+            z-index: 2;
+            filter: none;
+            opacity: 0.65;
+        }
+
+        .is-bubble-active .lg-bubble-liquids,
+        .is-dragging .lg-bubble-liquids {
+            filter: url(#goo);
+            opacity: 0.85;
+        }
+
+        .lg-bubble-goo-blob {
+            position: absolute;
+            inset: -2px;
+            border-radius: inherit;
+            background: var(--pill-blob-bg);
+            opacity: 0.9;
+            transition: opacity 0.24s ease;
+        }
+
+        .lg-bubble-cover {
+            z-index: 3;
+            background: var(--pill-cover-bg, linear-gradient(145deg, rgba(167, 139, 250, 0.16), rgba(124, 58, 237, 0.02)));
+            border-radius: inherit;
+            opacity: 0.85;
+            transition: opacity 0.24s ease-out;
+        }
+
+        /* Bubble lens expands BEYOND the pill track borders with theme-matched clear water refraction */
+        .modern-switcher.is-bubble-active .layer,
+        .modern-switcher.is-dragging .layer,
+        .lg-dash-switch.is-bubble-active .lg-dash-switch-thumb,
+        .lg-dash-switch.is-dragging .lg-dash-switch-thumb {
+            scale: calc(1.18 + (var(--lg-delta, 0) * 0.018)) calc(1.36 - (var(--lg-delta, 0) * 0.012)) !important;
+            background: var(--pill-active-bg) !important;
+            border-color: var(--pill-active-border) !important;
+            box-shadow: var(--pill-caustic-shadow) !important;
+        }
+
+        .bottom-nav-switcher.is-bubble-active .bnav-layer,
+        .bottom-nav-switcher.is-dragging .bnav-layer {
+            scale: calc(1.18 + (var(--lg-delta, 0) * 0.018)) calc(1.36 - (var(--lg-delta, 0) * 0.012)) !important;
+            background: var(--pill-active-bg) !important;
+            border-color: var(--pill-active-border) !important;
+            box-shadow: var(--pill-caustic-shadow) !important;
+        }
+
+        .modern-filter-switcher.is-bubble-active .layer,
+        .modern-filter-switcher.is-dragging .layer {
+            scale: calc(1.14 + (var(--lg-delta, 0) * 0.015)) 1.32 !important;
+            background: var(--pill-active-bg) !important;
+            border-color: var(--pill-active-border) !important;
+            box-shadow: var(--pill-caustic-shadow) !important;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .modern-switcher.is-bubble-active .layer,
+            .modern-switcher.is-dragging .layer,
+            .lg-dash-switch.is-bubble-active .lg-dash-switch-thumb,
+            .lg-dash-switch.is-dragging .lg-dash-switch-thumb,
+            .bottom-nav-switcher.is-bubble-active .bnav-layer,
+            .bottom-nav-switcher.is-dragging .bnav-layer,
+            .modern-filter-switcher.is-bubble-active .layer,
+            .modern-filter-switcher.is-dragging .layer {
+                backdrop-filter: blur(2.5px) saturate(135%) brightness(1.06);
+                -webkit-backdrop-filter: blur(2.5px) saturate(135%) brightness(1.06);
+            }
+        }
+
+        @media (max-width: 639px) {
+            .modern-filter-switcher.is-bubble-active .layer {
+                scale: 1.06 1.12 !important;
+            }
+        }
+
+        .is-bubble-active .lg-bubble-shadow,
+        .is-dragging .lg-bubble-shadow {
+            opacity: 1;
+        }
+
+        .is-bubble-active .lg-bubble-cover,
+        .is-dragging .lg-bubble-cover {
+            opacity: 0.14;
+        }
+
+        body.reduce-motion .lg-bubble-liquids,
+        body.reduce-motion .lg-bubble-rim {
+            filter: none !important;
+            display: none !important;
+        }
+
+        body.reduce-motion .modern-switcher .layer,
+        body.reduce-motion .modern-filter-switcher .layer,
+        body.reduce-motion .bottom-nav-switcher .bnav-layer,
+        body.reduce-motion .lg-dash-switch-thumb {
+            transition: left 0.12s linear, width 0.12s linear !important;
+            scale: 1 1 !important;
+            transform: none !important;
+        }
+
+        body.reduce-motion .is-bubble-active .lg-bubble-shadow,
+        body.reduce-motion .is-bubble-active .lg-bubble-cover {
+            opacity: 0 !important;
+        }
+
+        .modern-switcher,
+        .modern-filter-switcher,
+        .lg-dash-switch {
+            background: var(--pill-track-bg, var(--control-bg)) !important;
+            border-color: var(--pill-track-border, var(--border-glass)) !important;
         }
 
         .modern-switcher label,
@@ -6428,10 +7007,7 @@
         .modern-switcher .layer,
         .modern-filter-switcher .layer,
         .lg-dash-switch-thumb {
-            box-shadow:
-                0 6px 16px rgba(0, 0, 0, 0.20),
-                inset 0 1px 1px rgba(255, 255, 255, 0.42),
-                inset 0 -1px 1px rgba(0, 0, 0, 0.10) !important;
+            box-shadow: var(--pill-rest-shadow) !important;
         }
 
         .btn-primary,
@@ -6689,7 +7265,11 @@
         .lg-draggable-switcher.is-dragging .lg-dash-switch-thumb,
         .lg-draggable-switcher.is-dragging .lg-theme-switch-thumb,
         .lg-draggable-switcher.is-dragging .auth-tab-slider {
-            transition: none !important;
+            transition:
+                scale 0.32s var(--lg-slide-ease),
+                background 0.24s ease,
+                border-color 0.24s ease,
+                box-shadow 0.24s ease !important;
             animation: none !important;
         }
 
@@ -7298,6 +7878,12 @@
                     <feMergeNode in="blurred" />
                 </feMerge>
             </filter>
+            <filter id="goo" color-interpolation-filters="sRGB">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="goo-blur" />
+                <feColorMatrix in="goo-blur" type="matrix"
+                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 16 -10" result="goo-matrix" />
+                <feComposite in="goo-matrix" in2="SourceGraphic" operator="atop" />
+            </filter>
         </defs>
     </svg>
 
@@ -7325,10 +7911,10 @@
                 </h1>
                 <button id="theme-settings-btn" class="theme-settings-btn" type="button" aria-haspopup="true"
                     aria-expanded="false">
-                    Tema
+                    Setting
                 </button>
                 <div id="theme-settings-panel" class="theme-settings-panel hidden" role="menu"
-                    aria-label="Pengaturan tema">
+                    aria-label="Pengaturan">
                     <p class="theme-settings-title">Pilih Tema</p>
                     <button type="button" class="theme-option-btn" data-theme-choice="default">Default</button>
                     <button type="button" class="theme-option-btn" data-theme-choice="light">Light</button>
@@ -7350,6 +7936,37 @@
                             <button type="button" id="btn-reset-auth-artwork"
                                 class="auth-art-btn auth-art-btn-reset hidden">Reset Default</button>
                         </div>
+                    </div>
+
+                    <p class="theme-settings-title !mt-4">Export &amp; Import Data</p>
+                    <button type="button" id="btn-export-mal-xml" class="theme-option-btn">Export MAL / AniList (.xml)</button>
+                    <button type="button" id="btn-export-vault-json" class="theme-option-btn">Export Backup (.json)</button>
+                    <input type="file" id="vault-import-file-input" accept=".xml,.json,.csv,.txt" class="hidden">
+                    <button type="button" id="btn-import-data" class="theme-option-btn">Import Data (XML / JSON / CSV)</button>
+
+                    <p class="theme-settings-title !mt-4">Sinkronisasi Data</p>
+                    <button type="button" id="btn-sync-incremental" class="theme-option-btn">🔄 Sinkron Beberapa</button>
+                    <button type="button" id="btn-sync-full" class="theme-option-btn">🔁 Full Sinkron</button>
+                    <p id="vault-sync-pending-hint" class="text-[10px] font-semibold opacity-75 mt-1 px-1" style="color: var(--text-soft);">Memeriksa status sinkron...</p>
+                    <p id="vault-sync-history-text" class="hidden text-[10px] opacity-65 mt-0.5 px-1 leading-snug" style="color: var(--text-soft);"></p>
+                    <div id="vault-sync-progress-box" class="hidden mt-2 p-2.5 rounded-xl border text-[11px]"
+                        style="border-color: var(--border-subtle); background: var(--input-bg); color: var(--text-main);">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span id="vault-sync-status-text" class="font-bold truncate">Menyiapkan...</span>
+                            <button type="button" id="btn-cancel-sync-all" class="text-[10px] font-extrabold opacity-75 hover:opacity-100 underline flex-shrink-0">Batal</button>
+                        </div>
+                        <div id="vault-sync-eta-text" class="text-[10px] font-semibold opacity-75 mb-1.5" style="color: var(--text-soft);">Estimasi sisa: menghitung...</div>
+                        <div class="stats-bar-track">
+                            <div id="vault-sync-progress-fill" class="stats-bar-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div id="vault-sync-failed-box" class="hidden mt-2 p-2.5 rounded-xl border text-[10px]"
+                        style="border-color: rgba(251, 191, 36, 0.35); background: rgba(251, 191, 36, 0.08); color: var(--text-main);">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span id="vault-sync-failed-title" class="font-extrabold text-amber-300">⚠️ Belum tersinkron:</span>
+                            <button type="button" id="btn-close-sync-failed" class="text-[10px] font-bold opacity-75 hover:opacity-100 underline flex-shrink-0">Tutup</button>
+                        </div>
+                        <ul id="vault-sync-failed-list" class="space-y-0.5 max-h-28 overflow-y-auto pr-1 opacity-90" style="scrollbar-width: thin;"></ul>
                     </div>
                 </div>
             </div>
@@ -7482,6 +8099,29 @@
                             <div id="stat-waifus">0</div>
                         </div>
                     </div>
+                    <div class="star-border-container">
+                        <div class="star-movement-bottom"></div>
+                        <div class="star-movement-top"></div>
+                        <div class="stat-card-inner">
+                            <div class="stat-card-meta">
+                                <span class="stat-label">Total Episode</span>
+                                <span class="stat-dot stat-dot-amber" aria-hidden="true"></span>
+                            </div>
+                            <div id="stat-episodes">0</div>
+                        </div>
+                    </div>
+                    <div id="stat-top-genre-card" class="star-border-container cursor-pointer" onclick="openGenreStatsModal()"
+                        role="button" tabindex="0" aria-label="Buka grafik statistik genre dan koleksi">
+                        <div class="star-movement-bottom"></div>
+                        <div class="star-movement-top"></div>
+                        <div class="stat-card-inner">
+                            <div class="stat-card-meta">
+                                <span class="stat-label">Top Genre ↗</span>
+                                <span class="stat-dot stat-dot-violet" aria-hidden="true"></span>
+                            </div>
+                            <div id="stat-top-genre" title="-">-</div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -7535,7 +8175,7 @@
             <div class="flex flex-col gap-2 mb-6 card-entrance collection-toolbar-shell"
                 style="position: relative; z-index: 50;">
                 <div class="flex items-center justify-between gap-2">
-                    <form class="modern-switcher control-pill-switcher" id="switcher-anime">
+                    <form class="modern-switcher modern-switcher-3 control-pill-switcher" id="switcher-anime">
                         <label>
                             <input type="radio" name="sw-anime" value="sort" checked
                                 onchange="setAnimeControlMode('sort')">
@@ -7544,6 +8184,10 @@
                         <label>
                             <input type="radio" name="sw-anime" value="filter" onchange="setAnimeControlMode('filter')">
                             <span class="text text-xs sm:text-sm font-extrabold">📑 STATUS</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="sw-anime" value="genre" onchange="setAnimeControlMode('genre')">
+                            <span class="text text-xs sm:text-sm font-extrabold">🏷️ GENRE</span>
                         </label>
                         <div class="layer"></div>
                     </form>
@@ -7566,9 +8210,14 @@
             <div id="anime-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"
                 style="position: relative; z-index: 1;"></div>
 
-            <div id="anime-empty" class="text-center py-16 text-gray-500 hidden">
-                <div class="text-5xl mb-3">📭</div>
-                <p>Belum ada anime. Tambah sekarang!</p>
+            <div id="anime-empty" class="text-center py-14 px-4 text-gray-500 hidden">
+                <div id="anime-empty-icon" class="text-5xl mb-3">📭</div>
+                <p id="anime-empty-text" class="text-sm font-medium">Belum ada anime. Tambah sekarang!</p>
+                <button id="anime-empty-reset-btn" type="button" onclick="resetAnimeFilters()"
+                    class="hidden mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold border border-purple-400/35 bg-white/5 hover:bg-white/10 transition"
+                    style="color: var(--text-main);">
+                    ↺ Reset Filter
+                </button>
             </div>
 
             <div class="pagination-toolbar mt-10 border-t border-white/5 pt-6">
@@ -7627,9 +8276,14 @@
 
             <div id="waifu-list" class="grid gap-4 mt-4" style="position: relative; z-index: 1;"></div>
 
-            <div id="waifu-empty" class="text-center py-16 text-gray-500 hidden">
-                <div class="text-5xl mb-3">💔</div>
-                <p>Belum ada waifu. Tambah sekarang!</p>
+            <div id="waifu-empty" class="text-center py-14 px-4 text-gray-500 hidden">
+                <div id="waifu-empty-icon" class="text-5xl mb-3">💔</div>
+                <p id="waifu-empty-text" class="text-sm font-medium">Belum ada waifu. Tambah sekarang!</p>
+                <button id="waifu-empty-reset-btn" type="button" onclick="resetWaifuFilters()"
+                    class="hidden mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold border border-purple-400/35 bg-white/5 hover:bg-white/10 transition"
+                    style="color: var(--text-main);">
+                    ↺ Reset Filter
+                </button>
             </div>
 
             <div class="pagination-toolbar mt-10 border-t border-white/5 pt-6">
@@ -7698,11 +8352,11 @@
                         </div>
                         <div>
                             <label class="label">Eps Ditonton</label>
-                            <input type="number" id="anime-eps-nonton" class="glass-input" placeholder="0" min="0">
+                            <input type="number" id="anime-eps-nonton" class="glass-input" placeholder="0" min="0" oninput="clampWatchedEpisodes()">
                         </div>
                         <div>
-                            <label class="label">Total Episode</label>
-                            <input type="number" id="anime-eps-total" class="glass-input" placeholder="0" min="0">
+                            <label class="label">Total Episode <span class="text-[10px] opacity-60 font-normal">(dari API)</span></label>
+                            <input type="number" id="anime-eps-total" class="glass-input opacity-75 cursor-not-allowed" placeholder="0" min="0" readonly title="Diambil otomatis dari API">
                         </div>
                         <div class="col-span-2">
                             <label class="label">Status</label>
@@ -7780,6 +8434,7 @@
                             <label class="label">Asal (Anime / Game / Manga)</label>
                             <input type="text" id="waifu-anime" class="glass-input"
                                 placeholder="Contoh: The Nonexistence of You and Me">
+                            <div id="waifu-anime-sequels-wrap" class="flex flex-wrap gap-1.5 mt-2 hidden"></div>
                         </div>
                         <div>
                             <label class="label">Umur</label>
@@ -8203,7 +8858,7 @@
                             <div class="h-7 w-7 rounded-full border-4 border-purple-300/20 border-t-purple-300 animate-spin"></div>
                         </div>
                     </div>
-                    <p class="fav-card-title text-xs font-bold text-white text-center">${escHtml(nama)}</p>
+                    <p class="fav-card-title text-xs font-bold text-white text-center">${escHtml(nama)}${type === 'waifu' && Number(item.is_fav) === 1 ? ' ❤️' : ''}</p>
                 </div>`;
         }
 
@@ -8258,15 +8913,37 @@
         // Hanya ada satu deklarasi di sini
 
         function instantSearchAnime(query) {
-            animeSearchQuery = query.toLowerCase();
+            animeSearchQuery = String(query || '').toLowerCase();
+            const clr = document.getElementById('anime-search-clear-btn');
+            if (clr) clr.classList.toggle('hidden', !animeSearchQuery);
             animeState.page = 1;
             renderAnimes();
         }
 
+        function clearAnimeSearch() {
+            const inp = document.getElementById('anime-search-input');
+            if (inp) {
+                inp.value = '';
+                inp.focus();
+            }
+            instantSearchAnime('');
+        }
+
         function instantSearchWaifu(query) {
-            waifuSearchQuery = query.toLowerCase();
+            waifuSearchQuery = String(query || '').toLowerCase();
+            const clr = document.getElementById('waifu-search-clear-btn');
+            if (clr) clr.classList.toggle('hidden', !waifuSearchQuery);
             waifuState.page = 1;
             renderWaifus();
+        }
+
+        function clearWaifuSearch() {
+            const inp = document.getElementById('waifu-search-input');
+            if (inp) {
+                inp.value = '';
+                inp.focus();
+            }
+            instantSearchWaifu('');
         }
 
         function setFavCardInteraction(activeDrag) {
@@ -8554,18 +9231,23 @@
 
         // index.php — Fitur Scroll Mouse untuk mengubah angka Episode
         document.addEventListener('wheel', function (e) {
-            // Hanya bekerja jika mouse berada di atas input tipe number (seperti Eps Ditonton)
-            if (document.activeElement.type === 'number') {
+            // Bekerja saat input number aktif atau sedang diarahkan kursor (kecuali input readonly seperti Total Episode)
+            const hovered = e.target && e.target.closest ? e.target.closest('input[type="number"]') : null;
+            const input = (document.activeElement && document.activeElement.type === 'number')
+                ? document.activeElement
+                : hovered;
+            if (input && input.type === 'number' && !input.readOnly && !input.disabled) {
                 e.preventDefault();
-                const input = document.activeElement;
                 const step = parseFloat(input.step) || 1;
                 const val = parseFloat(input.value) || 0;
+                const minAttr = input.getAttribute('min');
+                const minVal = (minAttr !== null && minAttr !== '') ? parseFloat(minAttr) : 0;
+                const maxAttr = input.getAttribute('max');
+                const maxVal = (maxAttr !== null && maxAttr !== '') ? parseFloat(maxAttr) : Infinity;
 
-                if (e.deltaY < 0) {
-                    input.value = val + step; // Scroll ke atas = Tambah
-                } else {
-                    input.value = Math.max(0, val - step); // Scroll ke bawah = Kurang
-                }
+                let nextVal = (e.deltaY < 0) ? (val + step) : (val - step);
+                nextVal = Math.max(minVal, Math.min(maxVal, nextVal));
+                input.value = nextVal;
 
                 // Beritahu sistem bahwa data berubah
                 input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -8577,8 +9259,8 @@
 
 
     <!-- Main JS -->
-    <script src="search_api.js?v=20261208c"></script>
-    <script src="auth.js?v=20261208a"></script>
+    <script src="search_api.js?v=20261211a"></script>
+    <script src="auth.js?v=20261209g"></script>
 
 
 
@@ -8688,10 +9370,13 @@
                     shouldRefreshFavoritesModal = true;
                 }
 
-                // Cek perubahan mode favorit (BARU DITAMBAH / KUSTOM)
+                // Cek perubahan mode favorit & riwayat sinkron (BARU DITAMBAH / KUSTOM)
                 if (settingsChanged) {
-                    console.log("🔄 Mendeteksi perubahan mode favorit, sinkronisasi...");
+                    console.log("🔄 Mendeteksi perubahan pengaturan/sinkron, menyelaraskan...");
                     await loadFavModesFromServer();
+                    if (typeof window.loadVaultSyncStateFromServer === 'function') {
+                        await window.loadVaultSyncStateFromServer();
+                    }
                     // Ask auth layer to refresh username/profile state across devices.
                     window.dispatchEvent(new CustomEvent('vault-force-session-refresh'));
                     shouldRefreshFavoritesModal = true;
@@ -8888,6 +9573,24 @@
                 document.getElementById('stat-watching').textContent = allAnimes.filter(a => a.status === 'watching').length;
                 document.getElementById('stat-waifus').textContent = allWaifus.length;
 
+                const totalWatchedEps = allAnimes.reduce((sum, a) => sum + Math.max(0, Number(a.eps_nonton || 0)), 0);
+                const statEpEl = document.getElementById('stat-episodes');
+                if (statEpEl) statEpEl.textContent = totalWatchedEps.toLocaleString('id-ID');
+
+                const statGenreEl = document.getElementById('stat-top-genre');
+                if (statGenreEl) {
+                    const genreRanks = typeof getAvailableAnimeGenres === 'function'
+                        ? getAvailableAnimeGenres().slice().sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
+                        : [];
+                    if (genreRanks.length > 0) {
+                        statGenreEl.textContent = genreRanks[0].label;
+                        statGenreEl.title = `${genreRanks[0].label} (${genreRanks[0].count} anime)`;
+                    } else {
+                        statGenreEl.textContent = '-';
+                        statGenreEl.title = 'Belum ada genre';
+                    }
+                }
+
                 // 2. LOGIKA BACKGROUND & LIST WAIFU FAVORIT
                 const favWaifus = allWaifus.filter(w => w.is_fav == 1);
                 if (getFavOrderMode('waifu') === 'manual') {
@@ -8907,7 +9610,7 @@
                 const waifuFavContainer = document.getElementById('fav-waifu-list-dashboard');
                 if (waifuFavContainer) {
                     waifuFavContainer.innerHTML = favWaifus.length
-                        ? favWaifus.slice(0, 4).map(renderWaifuCard).join('')
+                        ? favWaifus.slice(0, 4).map(w => renderWaifuCard(w, 0)).join('')
                         : '<p class="text-gray-500 text-[10px] col-span-2 py-4 text-center">Belum ada favorit.</p>';
                 }
 
@@ -8945,7 +9648,7 @@
                 const animeFavContainer = document.getElementById('fav-anime-list-dashboard');
                 if (animeFavContainer) {
                     animeFavContainer.innerHTML = favAnimes.length
-                        ? favAnimes.slice(0, 4).map(renderAnimeCard).join('')
+                        ? favAnimes.slice(0, 4).map(a => renderAnimeCard(a, 0)).join('')
                         : '<p class="text-gray-500 text-[10px] col-span-2 py-4 text-center">Belum ada favorit.</p>';
                 }
 
@@ -8961,7 +9664,7 @@
                     const diff = getAddedValue(b) - getAddedValue(a);
                     return diff !== 0 ? diff : (Number(b?.id || 0) - Number(a?.id || 0));
                 }).slice(0, 5);
-                document.getElementById('recent-anime-list').innerHTML = recent.map(renderAnimeCard).join('');
+                document.getElementById('recent-anime-list').innerHTML = recent.map(a => renderAnimeCard(a, 0)).join('');
 
                 // Sembunyikan/Tampilkan tombol "Lihat Semua"
                 document.getElementById('btn-more-waifu')?.classList.toggle('hidden', favWaifus.length === 0);
@@ -8969,6 +9672,9 @@
 
                 // Randomize animasi kecepatan muter star border (antara 4s sampe 8s)
                 randomizeStarBorderSpeed();
+                if (typeof window.updateSyncPendingHint === 'function') {
+                    window.updateSyncPendingHint();
+                }
 
                 // PENTING: Jangan tambah kod update background lagi di bawah sini!
 
@@ -9166,10 +9872,91 @@
             const data = await res.json();
             allAnimes = data.data || [];
             warmImageCache(allAnimes.slice(0, 20).map(item => item.gambar_path));
+            if (animeControlMode === 'genre') {
+                renderAnimeSubControls();
+            }
+            renderAnimes();
+            if (typeof updateSyncPendingHint === 'function') updateSyncPendingHint();
+        }
+
+        let animeControlMode = 'sort'; // 'sort', 'filter', atau 'genre'
+        const selectedAnimeGenres = new Set();
+
+        function parseAnimeGenresList(rawGenres) {
+            if (!rawGenres) return [];
+            const list = Array.isArray(rawGenres) ? rawGenres : String(rawGenres).split(',');
+            const seen = new Set();
+            const result = [];
+            list.forEach((g) => {
+                const clean = String(g || '').trim();
+                if (!clean) return;
+                const key = clean.toLowerCase();
+                if (seen.has(key)) return;
+                seen.add(key);
+                result.push(clean);
+            });
+            return result;
+        }
+
+        function getAvailableAnimeGenres() {
+            const counts = new Map();
+            (allAnimes || []).forEach((a) => {
+                parseAnimeGenresList(a.genres).forEach((g) => {
+                    const key = g.toLowerCase();
+                    const prev = counts.get(key);
+                    if (prev) {
+                        prev.count += 1;
+                    } else {
+                        counts.set(key, { key, label: g, count: 1 });
+                    }
+                });
+            });
+            return Array.from(counts.values()).sort((a, b) => a.label.localeCompare(b.label));
+        }
+
+        function syncAnimeGenreFilterUi() {
+            const panel = document.querySelector('#anime-sub-controls .anime-genre-panel');
+            if (!panel) return false;
+            const countLabel = panel.querySelector('.anime-genre-count-label');
+            const resetBtn = panel.querySelector('.anime-genre-reset-btn');
+            const allActive = selectedAnimeGenres.size === 0;
+            if (countLabel) {
+                countLabel.textContent = `Pilih Genre${selectedAnimeGenres.size > 0 ? ` • ${selectedAnimeGenres.size} dipilih` : ''}`;
+            }
+            if (resetBtn) {
+                resetBtn.classList.toggle('is-active', allActive);
+                resetBtn.textContent = allActive ? 'Semua Genre' : 'Reset (Semua)';
+            }
+            panel.querySelectorAll('.anime-genre-pill[data-genre-key]').forEach((btn) => {
+                const key = btn.dataset.genreKey || '';
+                btn.classList.toggle('is-active', selectedAnimeGenres.has(key));
+            });
+            return true;
+        }
+
+        function toggleAnimeGenreFilter(genreKey) {
+            const key = String(genreKey || '').toLowerCase();
+            if (!key) return;
+            if (selectedAnimeGenres.has(key)) {
+                selectedAnimeGenres.delete(key);
+            } else {
+                selectedAnimeGenres.add(key);
+            }
+            animeState.page = 1;
+            if (!syncAnimeGenreFilterUi()) {
+                renderAnimeSubControls();
+            }
             renderAnimes();
         }
 
-        let animeControlMode = 'sort'; // 'sort' atau 'filter'
+        function clearAnimeGenreFilter() {
+            selectedAnimeGenres.clear();
+            animeState.page = 1;
+            if (!syncAnimeGenreFilterUi()) {
+                renderAnimeSubControls();
+            }
+            renderAnimes();
+        }
 
         /* index.php — Update fungsi setAnimeControlMode */
         function setAnimeControlMode(mode) {
@@ -9178,7 +9965,9 @@
             const radio = document.querySelector(`input[name="sw-anime"][value="${mode}"]`);
             if (radio && !radio.checked) { radio.checked = true; radio.dispatchEvent(new Event('change')); }
 
-            currentFilter = 'all';
+            if (mode === 'sort') {
+                currentFilter = 'all';
+            }
             renderAnimeSubControls();
             renderAnimes();
         }
@@ -9189,6 +9978,8 @@
             const container = document.getElementById('anime-sub-controls');
             if (!container) return;
 
+            const prevGenreStrip = container.querySelector('.anime-genre-strip');
+            const prevGenreScrollLeft = prevGenreStrip ? prevGenreStrip.scrollLeft : 0;
             container.innerHTML = '';
             container.classList.remove('is-status-mode');
 
@@ -9234,11 +10025,45 @@
                         <div class="hidden sm:block h-6 w-[1px] bg-white/10 mx-0.5"></div>
                         
                         <div class="relative w-full">
-                            <input type="text" oninput="instantSearchAnime(this.value)" value="${animeSearchQuery}" class="filter-row-element glass-input glass-input-search" placeholder="Cari anime...">
-                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs opacity-40">🔍</span>
+                            <input type="text" id="anime-search-input" oninput="instantSearchAnime(this.value)" value="${escHtml(animeSearchQuery)}" class="filter-row-element glass-input glass-input-search" placeholder="Cari anime...">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs opacity-40 pointer-events-none">🔍</span>
+                            <button type="button" id="anime-search-clear-btn" aria-label="Hapus pencarian anime" onclick="clearAnimeSearch()" class="search-clear-pill ${animeSearchQuery ? '' : 'hidden'}">✕</button>
                         </div>
                     </div>
                 `;
+            } else if (animeControlMode === 'genre') {
+                const genres = getAvailableAnimeGenres();
+                if (!genres.length) {
+                    container.innerHTML = `<div class="text-xs px-3 py-2 opacity-70">Belum ada data genre di daftar anime kamu.</div>`;
+                    return;
+                }
+                const allActive = selectedAnimeGenres.size === 0;
+                container.innerHTML = `
+                    <div class="anime-genre-panel" data-prevent-page-swipe="true">
+                        <div class="anime-genre-toolbar">
+                            <span class="anime-genre-count-label text-[11px] font-bold tracking-wide" style="color: var(--text-soft);">
+                                Pilih Genre${selectedAnimeGenres.size > 0 ? ` • ${selectedAnimeGenres.size} dipilih` : ''}
+                            </span>
+                            <button type="button" class="anime-genre-reset-btn ${allActive ? 'is-active' : ''}" onclick="clearAnimeGenreFilter()">
+                                ${allActive ? 'Semua Genre' : 'Reset (Semua)'}
+                            </button>
+                        </div>
+                        <div class="anime-genre-strip">
+                            ${genres.map((g) => {
+                                const isSelected = selectedAnimeGenres.has(g.key);
+                                const safeArg = g.key.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                                return `<button type="button" class="anime-genre-pill ${isSelected ? 'is-active' : ''}" data-genre-key="${escHtml(g.key)}" onclick="toggleAnimeGenreFilter('${safeArg}')">
+                                    <span>${escHtml(g.label)}</span>
+                                    <span class="opacity-65 text-[10px]">(${g.count})</span>
+                                </button>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+                if (prevGenreScrollLeft > 0) {
+                    const newStrip = container.querySelector('.anime-genre-strip');
+                    if (newStrip) newStrip.scrollLeft = prevGenreScrollLeft;
+                }
             } else {
                 container.classList.add('is-status-mode');
                 // Status Buttons (Simplified) -> Modern Switcher Filter
@@ -9265,6 +10090,9 @@
                             }
                         } else {
                             form.classList.add('lg-draggable-switcher');
+                            if (typeof window.enhanceLiquidBubbleSwitcher === 'function') {
+                                window.enhanceLiquidBubbleSwitcher(form);
+                            }
                             form.setAttribute('data-prevent-page-swipe', 'true');
                             ['touchstart', 'touchmove', 'touchend'].forEach((evt) => {
                                 form.addEventListener(evt, (e) => e.stopPropagation(), { passive: true });
@@ -9285,6 +10113,169 @@
 
         /* index.php — Pastikan fungsi renderWaifuSubControls seperti ini */
         /* index.php — Update fungsi agar ada Search Bar sesuai SS */
+        let waifuOriginFilter = 'all';
+
+        function normalizeAnimeSeriesBase(rawTitle) {
+            const firstPart = String(rawTitle || '').split('•')[0];
+            let t = String(firstPart || '').trim();
+            if (!t) return '';
+            let prev;
+            do {
+                prev = t;
+                t = t
+                    .replace(/\s*[:\-–—]?\s*\b(the\s+)?final\s+season\b.*$/i, '')
+                    .replace(/\s*[:\-–—]?\s*\bseason\s+\d+\b.*$/i, '')
+                    .replace(/\s*[:\-–—]?\s*\b\d+(st|nd|rd|th)\s+season\b.*$/i, '')
+                    .replace(/\s*[:\-–—]?\s*\bs\d+\b$/i, '')
+                    .replace(/\s*[:\-–—]?\s*\bpart\s+(\d+|[ivx]+)\b.*$/i, '')
+                    .replace(/\s*[:\-–—]?\s*\b(\d+(st|nd|rd|th)\s+)?cour\b.*$/i, '')
+                    .replace(/\s*[:\-–—]?\s*\b(ova|ona|specials?|extra\s+edition|pvs?|movie\s*\d*|gekijouban)\b.*$/i, '')
+                    .replace(/\s+(II|III|IV|V|VI)$/i, '')
+                    .replace(/[\s:\-–—]+$/g, '')
+                    .trim();
+            } while (t !== prev && t.length > 0);
+
+            const franchiseRules = [
+                [/^uma\s*musume\b/i, 'Uma Musume'],
+                [/^sword\s*art\s*online\b/i, 'Sword Art Online'],
+                [/^love\s*live!\b/i, 'Love Live!'],
+                [/^the\s+idolm@?ster\b/i, 'The iDOLM@STER'],
+                [/^\[?oshi\s+no\s+ko\]?\b/i, '[Oshi no Ko]'],
+                [/^konosuba\b|^kono\s+subarashii\s+sekai/i, 'KonoSuba'],
+                [/^re:\s*zero\b/i, 'Re:Zero'],
+                [/^toaru\s+/i, 'Toaru Series'],
+                [/^fate\s*[\/:]/i, 'Fate Series'],
+                [/^tensei\s+shitara\s+slime\b/i, 'Tensei Shitara Slime Datta Ken'],
+                [/^mushoku\s+tensei\b/i, 'Mushoku Tensei']
+            ];
+            for (const [regex, canonical] of franchiseRules) {
+                if (regex.test(t)) return canonical;
+            }
+            return t || String(rawTitle || '').trim();
+        }
+
+        function getSeriesAnimesForTitle(rawTitle) {
+            const base = normalizeAnimeSeriesBase(rawTitle).toLowerCase();
+            if (!base || !Array.isArray(allAnimes)) return [];
+            return allAnimes.filter((a) => {
+                const aBase = normalizeAnimeSeriesBase(a.judul || '').toLowerCase();
+                return aBase && (aBase === base || aBase.startsWith(base + ':') || base.startsWith(aBase + ':'));
+            });
+        }
+
+        function openAnimeFromWaifuDetail(animeId) {
+            document.getElementById('detail-modal-waifu')?.classList.remove('open');
+            showAnimeDetail(animeId);
+        }
+
+        function openAddAnimeFromWaifuOrigin(rawTitle) {
+            document.getElementById('detail-modal-waifu')?.classList.remove('open');
+            openAnimeModal();
+            const searchEl = document.getElementById('api-search');
+            const titleEl = document.getElementById('anime-judul');
+            const cleanTitle = normalizeAnimeSeriesBase(rawTitle) || String(rawTitle || '').trim();
+            if (titleEl) titleEl.value = cleanTitle;
+            if (searchEl) {
+                searchEl.value = cleanTitle;
+                searchEl.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+        }
+
+        function getAvailableWaifuOrigins() {
+            const rawBases = [];
+            const colonPrefixCounts = new Map();
+            (allWaifus || []).forEach((w) => {
+                const raw = String(w.anime_asal || '').trim();
+                if (!raw) return;
+                const base = normalizeAnimeSeriesBase(raw);
+                rawBases.push(base);
+                const colonIdx = base.indexOf(':');
+                if (colonIdx > 0) {
+                    const prefix = base.slice(0, colonIdx).trim();
+                    const pKey = prefix.toLowerCase();
+                    if (prefix.length >= 7) {
+                        if (!colonPrefixCounts.has(pKey)) {
+                            colonPrefixCounts.set(pKey, new Set());
+                        }
+                        colonPrefixCounts.get(pKey).add(base.toLowerCase());
+                    }
+                }
+            });
+
+            const counts = new Map();
+            rawBases.forEach((base) => {
+                let finalLabel = base;
+                const colonIdx = base.indexOf(':');
+                if (colonIdx > 0) {
+                    const prefix = base.slice(0, colonIdx).trim();
+                    const pKey = prefix.toLowerCase();
+                    const variants = colonPrefixCounts.get(pKey);
+                    if (variants && variants.size >= 2) {
+                        finalLabel = prefix;
+                    }
+                }
+                const key = finalLabel.toLowerCase();
+                const prev = counts.get(key);
+                if (prev) {
+                    prev.count += 1;
+                    if (finalLabel.length < prev.label.length) {
+                        prev.label = finalLabel;
+                    }
+                } else {
+                    counts.set(key, { key, label: finalLabel, count: 1 });
+                }
+            });
+            return Array.from(counts.values()).sort((a, b) => a.label.localeCompare(b.label));
+        }
+
+        function toggleWaifuOriginDropdown() {
+            const menu = document.getElementById('waifu-origin-menu');
+            const btn = document.getElementById('waifu-origin-btn');
+            if (!menu) return;
+            if (menu.classList.contains('show') || menu.classList.contains('open')) {
+                closeLiquidDropdown(menu, btn);
+            } else {
+                openLiquidDropdown(menu, btn);
+            }
+        }
+
+        function filterWaifuOriginMenu(query) {
+            const q = String(query || '').trim().toLowerCase();
+            const list = document.getElementById('waifu-origin-list');
+            if (!list) return;
+            list.querySelectorAll('.waifu-origin-opt').forEach((el) => {
+                const lbl = (el.dataset.originLabel || '').toLowerCase();
+                el.style.display = (!q || lbl.includes(q)) ? '' : 'none';
+            });
+        }
+
+        function selectWaifuOriginFilter(val) {
+            waifuOriginFilter = String(val || 'all').toLowerCase();
+            waifuState.page = 1;
+            const menu = document.getElementById('waifu-origin-menu');
+            const btn = document.getElementById('waifu-origin-btn');
+            closeLiquidDropdown(menu, btn);
+            renderWaifuSubControls();
+            renderWaifus();
+        }
+
+        function resetAnimeFilters() {
+            animeSearchQuery = '';
+            currentFilter = 'all';
+            selectedAnimeGenres.clear();
+            animeState.page = 1;
+            renderAnimeSubControls();
+            renderAnimes();
+        }
+
+        function resetWaifuFilters() {
+            waifuSearchQuery = '';
+            waifuOriginFilter = 'all';
+            waifuState.page = 1;
+            renderWaifuSubControls();
+            renderWaifus();
+        }
+
         function renderWaifuSubControls() {
             const container = document.getElementById('waifu-sub-controls');
             if (!container) return;
@@ -9301,10 +10292,17 @@
                 ? (waifuSort.order === 'asc' ? '↓' : '↑')
                 : (waifuSort.order === 'desc' ? '↓' : '↑');
 
+            const origins = getAvailableWaifuOrigins();
+            if (waifuOriginFilter !== 'all' && !origins.some(o => o.key === waifuOriginFilter)) {
+                waifuOriginFilter = 'all';
+            }
+            const activeOriginObj = origins.find(o => o.key === waifuOriginFilter);
+            const activeOriginLabel = activeOriginObj ? `${activeOriginObj.label} (${activeOriginObj.count})` : 'Semua Asal Anime';
+
             container.innerHTML = `
                 <div class="flex flex-col sm:flex-row gap-2.5 items-center w-full filter-item-anim overflow-visible" style="position: relative; z-index: 200;">
                     <div class="flex items-center gap-2 w-full sm:w-auto relative" style="z-index: 300;"> 
-                        <button onclick="toggleWaifuCustomDropdown()" class="filter-row-element glass-input !w-full sm:!w-72 flex justify-between items-center bg-white/5 border-purple-500/30">
+                        <button onclick="toggleWaifuCustomDropdown()" class="filter-row-element glass-input !w-full sm:!w-60 flex justify-between items-center bg-white/5 border-purple-500/30">
                             <span id="current-waifu-sort-label" class="font-bold text-purple-100 flex items-center gap-3">
                                 ${sortLabels[waifuSort.field]}
                             </span>
@@ -9332,9 +10330,43 @@
 
                     <div class="hidden sm:block h-6 w-[1px] bg-white/10 mx-0.5"></div>
 
+                    <div class="relative w-full sm:w-56" style="z-index: 260;">
+                        <button id="waifu-origin-btn" type="button" onclick="toggleWaifuOriginDropdown()"
+                            class="filter-row-element glass-input !w-full flex justify-between items-center gap-2 bg-white/5 border-purple-500/30">
+                            <span class="flex items-center gap-2 min-w-0 truncate text-xs font-bold">
+                                <span>🎬</span>
+                                <span class="truncate">${escHtml(activeOriginLabel)}</span>
+                            </span>
+                            <span class="lg-dropdown-chevron text-[8px] opacity-60 flex-shrink-0">▼</span>
+                        </button>
+                        <div id="waifu-origin-menu" class="custom-dropdown-menu !w-full sm:!w-72">
+                            <div class="glass-inner !p-2">
+                                <input type="text" oninput="filterWaifuOriginMenu(this.value)" onclick="event.stopPropagation()"
+                                    placeholder="Cari judul anime..."
+                                    class="glass-input !py-1.5 !px-3 !text-xs !mb-1.5 w-full">
+                                <div id="waifu-origin-list" class="max-h-60 overflow-y-auto flex flex-col gap-0.5 pr-0.5" style="scrollbar-width: thin;">
+                                    <div class="dropdown-item !py-2 !px-3 !text-xs ${waifuOriginFilter === 'all' ? 'active' : ''}"
+                                        onclick="selectWaifuOriginFilter('all')">
+                                        <span>🎬 Semua Asal Anime</span>
+                                    </div>
+                                    ${origins.map(o => {
+                                        const safeKey = o.key.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                                        return `<div class="dropdown-item waifu-origin-opt !py-2 !px-3 !text-xs flex items-center justify-between gap-2 ${waifuOriginFilter === o.key ? 'active' : ''}"
+                                            data-origin-label="${escHtml(o.label)}"
+                                            onclick="selectWaifuOriginFilter('${safeKey}')">
+                                            <span class="truncate">${escHtml(o.label)}</span>
+                                            <span class="opacity-65 text-[10px] flex-shrink-0">(${o.count})</span>
+                                        </div>`;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="relative w-full">
-                        <input type="text" oninput="instantSearchWaifu(this.value)" value="${waifuSearchQuery}" class="filter-row-element glass-input glass-input-search" placeholder="Cari waifu...">
-                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs opacity-40">🔍</span>
+                        <input type="text" id="waifu-search-input" oninput="instantSearchWaifu(this.value)" value="${escHtml(waifuSearchQuery)}" class="filter-row-element glass-input glass-input-search" placeholder="Cari waifu...">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs opacity-40 pointer-events-none">🔍</span>
+                        <button type="button" id="waifu-search-clear-btn" aria-label="Hapus pencarian waifu" onclick="clearWaifuSearch()" class="search-clear-pill ${waifuSearchQuery ? '' : 'hidden'}">✕</button>
                     </div>
                 </div>
             `;
@@ -9393,6 +10425,30 @@
 
         /* index.php — Ganti seluruh blok renderAnimes (Baris 681-764) */
         /* index.php — Perbaikan renderAnimes agar mencari di daftar Anime */
+        function getAnimeAddedOrderMap() {
+            const ordered = [...allAnimes].sort((a, b) => {
+                const ta = a.created_at ? new Date(a.created_at).getTime() : 0;
+                const tb = b.created_at ? new Date(b.created_at).getTime() : 0;
+                if (ta !== tb) return ta - tb;
+                return Number(a.id) - Number(b.id);
+            });
+            const map = new Map();
+            ordered.forEach((item, i) => map.set(String(item.id), i + 1));
+            return map;
+        }
+
+        function getWaifuAddedOrderMap() {
+            const ordered = [...allWaifus].sort((a, b) => {
+                const ta = a.created_at ? new Date(a.created_at).getTime() : 0;
+                const tb = b.created_at ? new Date(b.created_at).getTime() : 0;
+                if (ta !== tb) return ta - tb;
+                return Number(a.id) - Number(b.id);
+            });
+            const map = new Map();
+            ordered.forEach((item, i) => map.set(String(item.id), i + 1));
+            return map;
+        }
+
         function renderAnimes() {
             const container = document.getElementById('anime-list');
             const empty = document.getElementById('anime-empty');
@@ -9410,7 +10466,12 @@
             let filtered = allAnimes.filter(a => {
                 const matchStatus = (currentFilter === 'all' || a.status === currentFilter);
                 const matchSearch = a.judul.toLowerCase().includes(animeSearchQuery);
-                return matchStatus && matchSearch;
+                let matchGenres = true;
+                if (selectedAnimeGenres.size > 0) {
+                    const animeGenreKeys = parseAnimeGenresList(a.genres).map(g => g.toLowerCase());
+                    matchGenres = Array.from(selectedAnimeGenres).every(g => animeGenreKeys.includes(g));
+                }
+                return matchStatus && matchSearch && matchGenres;
             });
 
             filtered.sort((a, b) => {
@@ -9441,19 +10502,30 @@
             if (!filtered.length) {
                 container.innerHTML = '';
                 empty.classList.remove('hidden');
+                const hasActiveFilter = Boolean(animeSearchQuery || currentFilter !== 'all' || selectedAnimeGenres.size > 0);
+                const iconEl = document.getElementById('anime-empty-icon');
+                const textEl = document.getElementById('anime-empty-text');
+                const resetBtn = document.getElementById('anime-empty-reset-btn');
+                if (iconEl) iconEl.textContent = hasActiveFilter ? '🔍' : '📭';
+                if (textEl) textEl.textContent = hasActiveFilter
+                    ? 'Tidak ada anime yang cocok dengan filter atau pencarian ini.'
+                    : 'Belum ada anime. Tambah sekarang!';
+                if (resetBtn) resetBtn.classList.toggle('hidden', !hasActiveFilter);
                 document.getElementById('anime-pagination-controls').innerHTML = '';
             } else {
                 empty.classList.add('hidden');
-                container.innerHTML = paginated.map(renderAnimeCard).join('');
+                const addedOrderMap = getAnimeAddedOrderMap();
+                container.innerHTML = paginated.map(a => renderAnimeCard(a, addedOrderMap.get(String(a.id)) || 0)).join('');
                 renderPaginationControls('anime', filtered.length);
             }
         }
 
         // Fungsi Render Kartu Anime (Tampilan Edit/Hapus Seperti Waifu)
-        function renderAnimeCard(a) {
+        function renderAnimeCard(a, listNumber = 0) {
             const pct = a.eps_total > 0 ? Math.min(100, Math.round((a.eps_nonton / a.eps_total) * 100)) : 0;
             const img = resolveMediaUrl(a.gambar_path || '');
             const statusLabels = { watching: 'Watching', completed: 'Completed', on_hold: 'On Hold', dropped: 'Dropped', plan_to_watch: 'Plan' };
+            const showListNumber = listNumber > 0;
 
             return `
             <div class="glass-card anime-card lg-poster-card cursor-pointer group card-entrance relative" data-status="${a.status}" onclick="showAnimeDetail(${a.id})" onmouseenter="glareIn(this)" onmouseleave="glareOut(this)" ontouchstart="glareIn(this)" ontouchend="glareOut(this)" ontouchcancel="glareOut(this)">
@@ -9467,8 +10539,9 @@
                         <div class="h-7 w-7 rounded-full border-2 border-white/20 border-t-white animate-spin"></div>
                     </div>
                     <div class="lg-poster-scrim"></div>
-                    <div class="absolute top-2.5 left-2.5">
+                    <div class="absolute top-2.5 left-2.5 flex items-center gap-1 max-w-[calc(100%-3.5rem)] flex-wrap">
                         <span class="status-badge lg-glass-chip status-${a.status}">${statusLabels[a.status]}</span>
+                        ${showListNumber ? `<span class="lg-glass-chip lg-index-chip">#${listNumber}</span>` : ''}
                     </div>
                     <button onclick="event.stopPropagation(); toggleAnimeFav(${a.id}, ${a.is_fav})" class="absolute top-2.5 right-2.5 heart-btn lg-fav-orb ${a.is_fav == 1 ? 'fav' : ''}" aria-label="Favorit">
                         ${a.is_fav == 1 ? '❤️' : '🤍'}
@@ -9558,6 +10631,9 @@
                     layer.style.left = nextLeft + 'px';
                     layer.style.width = nextWidth + 'px';
                     if (!document.body.classList.contains('reduce-motion')) {
+                        if (typeof window.triggerLiquidBubblePulse === 'function') {
+                            window.triggerLiquidBubblePulse(form, 320);
+                        }
                         const bounceCls = status === 'all'
                             ? 'hit-edge-left'
                             : (status === 'dropped' ? 'hit-edge-right' : 'press-bounce');
@@ -9584,6 +10660,38 @@
             renderAnimes();
         }
 
+        function syncAnimeEpisodeLimit() {
+            const watchedInput = document.getElementById('anime-eps-nonton');
+            const totalInput = document.getElementById('anime-eps-total');
+            if (!watchedInput || !totalInput) return;
+            const total = parseInt(totalInput.value, 10) || 0;
+            if (total > 0) {
+                watchedInput.setAttribute('max', String(total));
+            } else {
+                watchedInput.removeAttribute('max');
+            }
+            clampWatchedEpisodes();
+        }
+        window.syncAnimeEpisodeLimit = syncAnimeEpisodeLimit;
+
+        function clampWatchedEpisodes() {
+            const watchedInput = document.getElementById('anime-eps-nonton');
+            const totalInput = document.getElementById('anime-eps-total');
+            if (!watchedInput) return;
+            if (watchedInput.value === '') return;
+
+            let val = parseInt(watchedInput.value, 10);
+            if (Number.isNaN(val) || val < 0) val = 0;
+
+            const total = totalInput ? (parseInt(totalInput.value, 10) || 0) : 0;
+            if (total > 0 && val > total) {
+                val = total;
+            }
+            if (String(val) !== watchedInput.value) {
+                watchedInput.value = String(val);
+            }
+        }
+
         // Anime Modal
         function openAnimeModal(data = null) {
             document.getElementById('anime-modal').classList.add('open');
@@ -9596,6 +10704,7 @@
                 document.getElementById('anime-genres').value = data.genres || '';
                 document.getElementById('anime-eps-nonton').value = data.eps_nonton;
                 document.getElementById('anime-eps-total').value = data.eps_total;
+                syncAnimeEpisodeLimit();
                 document.getElementById('anime-status').value = data.status;
                 document.getElementById('anime-gambar-existing').value = data.gambar_path || '';
                 if (data.gambar_path) {
@@ -9634,6 +10743,7 @@
             document.getElementById('api-search').value = '';
             document.getElementById('anime-genres').value = '';
             resetAnimeModalCharacters();
+            syncAnimeEpisodeLimit();
 
             // PERBAIKAN: Paksa kembalikan status ke 'plan_to_watch' agar Custom Select UI ikut ter-reset
             const statusSelect = document.getElementById('anime-status');
@@ -9698,6 +10808,9 @@
             const data = await res.json();
             if (data.success) {
                 markLocalSyncChange('anime');
+                if (id && typeof markAnimeIdSynced === 'function') {
+                    markAnimeIdSynced(id, false);
+                }
                 if (id) {
                     const existing = allAnimes.find(item => String(item.id) === String(id));
                     if (existing) {
@@ -9758,6 +10871,7 @@
             const data = await res.json();
             allWaifus = data.data || [];
             warmImageCache(allWaifus.slice(0, 20).map(item => item.pict_path || item.official_pict_url || item.art_path));
+            renderWaifuSubControls();
             renderWaifus();
         }
 
@@ -9789,8 +10903,14 @@
             };
 
             let sorted = allWaifus.filter(w => {
-                return w.nama.toLowerCase().includes(waifuSearchQuery) ||
+                const matchSearch = w.nama.toLowerCase().includes(waifuSearchQuery) ||
                     (w.anime_asal && w.anime_asal.toLowerCase().includes(waifuSearchQuery));
+                let matchOrigin = true;
+                if (waifuOriginFilter !== 'all') {
+                    const baseLower = normalizeAnimeSeriesBase(w.anime_asal || '').toLowerCase();
+                    matchOrigin = baseLower === waifuOriginFilter || baseLower.startsWith(waifuOriginFilter + ':');
+                }
+                return matchSearch && matchOrigin;
             });
 
             sorted.sort((a, b) => {
@@ -9826,17 +10946,32 @@
             if (!sorted.length) {
                 container.innerHTML = '';
                 empty.classList.remove('hidden');
+                const hasActiveFilter = Boolean(waifuSearchQuery || waifuOriginFilter !== 'all');
+                const iconEl = document.getElementById('waifu-empty-icon');
+                const textEl = document.getElementById('waifu-empty-text');
+                const resetBtn = document.getElementById('waifu-empty-reset-btn');
+                if (iconEl) iconEl.textContent = hasActiveFilter ? '🔍' : '💔';
+                if (textEl) textEl.textContent = hasActiveFilter
+                    ? 'Tidak ada waifu yang cocok dengan filter atau pencarian ini.'
+                    : 'Belum ada waifu. Tambah sekarang!';
+                if (resetBtn) resetBtn.classList.toggle('hidden', !hasActiveFilter);
                 document.getElementById('waifu-pagination-controls').innerHTML = '';
             } else {
                 empty.classList.add('hidden');
-                container.innerHTML = paginated.map(w => waifuViewMode === 'grid' ? renderWaifuCard(w) : renderWaifuCardHorizontal(w)).join('');
+                const addedOrderMap = getWaifuAddedOrderMap();
+                container.innerHTML = paginated.map(w => {
+                    const num = addedOrderMap.get(String(w.id)) || 0;
+                    return waifuViewMode === 'grid' ? renderWaifuCard(w, num) : renderWaifuCardHorizontal(w, num);
+                }).join('');
                 renderPaginationControls('waifu', sorted.length);
             }
         }
 
         // Desain 2: Memanjang ke Samping (Khusus Mode List)
-        function renderWaifuCardHorizontal(w) {
+        function renderWaifuCardHorizontal(w, listNumber = 0) {
             const pict = resolveMediaUrl(w.pict_path || w.official_pict_url || w.art_path || '');
+            const isFav = Number(w.is_fav) === 1;
+            const showListNumber = listNumber > 0;
             return `
             <div class="glass-card waifu-card-list p-2 overflow-hidden group cursor-pointer flex items-center gap-3 card-entrance relative" onclick="showWaifuDetail(${w.id})" onmouseenter="glareIn(this)" onmouseleave="glareOut(this)" ontouchstart="glareIn(this)" ontouchend="glareOut(this)" ontouchcancel="glareOut(this)">
                 <div class="glare-overlay"></div>
@@ -9851,7 +10986,10 @@
                 </div>
                 
                 <div class="py-2 pr-2 flex-1 min-w-0 flex flex-col justify-center">
-                    <h4 class="lg-poster-title text-base truncate leading-tight">${escHtml(w.nama)}</h4>
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        ${showListNumber ? `<span class="lg-glass-chip lg-index-chip flex-shrink-0">#${listNumber}</span>` : ''}
+                        <h4 class="lg-poster-title text-base truncate leading-tight">${escHtml(w.nama)}${isFav ? ' ❤️' : ''}</h4>
+                    </div>
                     <p class="lg-poster-sub truncate mt-1">${escHtml(w.anime_asal || 'Unknown Origin')}</p>
                 </div>
 
@@ -9869,9 +11007,11 @@
         }
 
 
-        function renderWaifuCard(w) {
+        function renderWaifuCard(w, listNumber = 0) {
             const pict = resolveMediaUrl(w.pict_path || w.official_pict_url || w.art_path || '');
             const mainArt = resolveMediaUrl(w.art_path || w.pict_path || w.official_pict_url || '');
+            const isFav = Number(w.is_fav) === 1;
+            const showListNumber = listNumber > 0;
 
             return `
             <div class="glass-card waifu-card lg-poster-card overflow-hidden group cursor-pointer card-entrance relative" onclick="showWaifuDetail(${w.id})" onmouseenter="glareIn(this)" onmouseleave="glareOut(this)" ontouchstart="glareIn(this)" ontouchend="glareOut(this)" ontouchcancel="glareOut(this)">
@@ -9890,6 +11030,7 @@
                         </div>
                     </div>
                     
+                    ${showListNumber ? `<span class="lg-glass-chip lg-index-chip absolute top-2.5 left-2.5">#${listNumber}</span>` : ''}
                     <button onclick="event.stopPropagation(); toggleFav(${w.id}, ${w.is_fav})" class="absolute top-2.5 right-2.5 heart-btn lg-fav-orb ${w.is_fav ? 'fav' : ''}" aria-label="Favorit">
                         ${w.is_fav ? '❤️' : '🤍'}
                     </button>
@@ -9897,7 +11038,7 @@
 
                 <div class="lg-poster-body">
                     <div>
-                        <h4 class="lg-poster-title truncate">${escHtml(w.nama)}</h4>
+                        <h4 class="lg-poster-title truncate">${escHtml(w.nama)}${isFav ? ' ❤️' : ''}</h4>
                         <p class="lg-poster-sub truncate mt-0.5">${escHtml(w.anime_asal || 'Unknown Origin')}</p>
                     </div>
                     
@@ -9944,6 +11085,11 @@
         function openWaifuModal(data = null) {
             document.getElementById('waifu-modal').classList.add('open');
             resetWaifuForm();
+            const seqWrap = document.getElementById('waifu-anime-sequels-wrap');
+            if (seqWrap) {
+                seqWrap.innerHTML = '';
+                seqWrap.classList.add('hidden');
+            }
             if (data) {
                 document.getElementById('waifu-modal-title').textContent = 'Edit Waifu';
                 document.getElementById('waifu-id').value = data.id;
@@ -10048,6 +11194,12 @@
             const data = await res.json();
             if (data.success) {
                 markLocalSyncChange('waifu');
+                if (typeof getSeriesAnimesForTitle === 'function' && typeof markAnimeIdSynced === 'function') {
+                    const savedWaifuOrigin = String(document.getElementById('waifu-anime')?.value || '').trim();
+                    getSeriesAnimesForTitle(savedWaifuOrigin).forEach((matchedAnime) => {
+                        markAnimeIdSynced(matchedAnime.id, false);
+                    });
+                }
                 if (id) {
                     const existing = allWaifus.find(item => String(item.id) === String(id));
                     if (existing) {
@@ -10255,6 +11407,9 @@
                 loadAnimes();
                 loadWaifus();
                 initAutoSync();
+                if (typeof window.loadVaultSyncStateFromServer === 'function') {
+                    window.loadVaultSyncStateFromServer();
+                }
             });
         });
 
@@ -10283,6 +11438,7 @@
         let animeModalCharSeq = 0;
         let currentDetailAnimeChars = [];
         let currentDetailAnimeTitle = '';
+        let currentDetailAnimeTitles = [];
         let lastDetailAnimeContext = null;
 
         function escapeAnimeCharHtml(value) {
@@ -10294,10 +11450,160 @@
                 .replace(/'/g, '&#39;');
         }
 
-        function findExistingWaifuByCharName(charName) {
-            const target = String(charName || '').trim().toLowerCase();
-            if (!target || !Array.isArray(allWaifus)) return null;
-            return allWaifus.find(w => String(w.nama || '').trim().toLowerCase() === target) || null;
+        function normalizeCharMatchTokens(name) {
+            const raw = String(name || '').trim().toLowerCase();
+            if (!raw) return { exact: '', swapped: '', sorted: '' };
+            const clean = raw.replace(/\s+/g, ' ');
+            let swapped = clean;
+            if (clean.includes(',')) {
+                const parts = clean.split(',').map(p => p.trim()).filter(Boolean);
+                if (parts.length === 2) swapped = `${parts[1]} ${parts[0]}`;
+            }
+            const tokens = swapped.split(/\s+/).filter(Boolean);
+            const sorted = tokens.length >= 2 ? [...tokens].sort().join(' ') : swapped;
+            return { exact: clean, swapped, sorted };
+        }
+
+        function isGenericWaifuOrigin(origin) {
+            const o = String(origin || '').trim().toLowerCase();
+            return !o || o === 'unknown origin' || o === '-';
+        }
+
+        function doesWaifuMatchAnimeSeries(waifuOriginRaw, targetTitles = []) {
+            const cleanTargets = (Array.isArray(targetTitles) ? targetTitles : [targetTitles])
+                .map(t => String(t || '').trim())
+                .filter(Boolean);
+            if (!cleanTargets.length) return true;
+
+            const originParts = String(waifuOriginRaw || '').split('•').map(s => s.trim()).filter(Boolean);
+            if (!originParts.length) return false;
+
+            const normalizeCmp = (s) => {
+                const base = typeof normalizeAnimeSeriesBase === 'function'
+                    ? normalizeAnimeSeriesBase(s)
+                    : String(s || '').trim();
+                return base.toLowerCase();
+            };
+            const normalizeAlpha = (s) => normalizeCmp(s).replace(/[^a-z0-9]+/g, '');
+
+            const targetPairs = cleanTargets.map(t => ({
+                base: normalizeCmp(t),
+                alpha: normalizeAlpha(t)
+            })).filter(p => p.base || p.alpha);
+
+            return originParts.some((part) => {
+                if (isGenericWaifuOrigin(part)) return false;
+                const wBase = normalizeCmp(part);
+                const wAlpha = normalizeAlpha(part);
+                return targetPairs.some(({ base: tBase, alpha: tAlpha }) => {
+                    if (wBase && tBase) {
+                        if (wBase === tBase) return true;
+                        if (wBase.startsWith(tBase + ':') || wBase.startsWith(tBase + ' ')) return true;
+                        if (tBase.startsWith(wBase + ':') || tBase.startsWith(wBase + ' ')) return true;
+                    }
+                    if (wAlpha && tAlpha && wAlpha.length >= 4 && tAlpha.length >= 4) {
+                        if (wAlpha === tAlpha) return true;
+                    }
+                    return false;
+                });
+            });
+        }
+
+        function findExistingWaifuByCharName(charName, animeTitle = '', extraTitles = []) {
+            const target = normalizeCharMatchTokens(charName);
+            if (!target.exact || !Array.isArray(allWaifus)) return null;
+            const targetTitles = [animeTitle, ...(Array.isArray(extraTitles) ? extraTitles : [])]
+                .map(t => String(t || '').trim())
+                .filter(Boolean);
+
+            const candidates = allWaifus.filter((w) => {
+                const candidate = normalizeCharMatchTokens(w.nama);
+                return candidate.exact === target.exact
+                    || candidate.exact === target.swapped
+                    || candidate.swapped === target.exact
+                    || (target.sorted.includes(' ') && candidate.sorted === target.sorted);
+            });
+            if (!candidates.length) return null;
+            if (!targetTitles.length) return candidates[0];
+
+            // 1. Prioritaskan waifu yang asal animenya memang satu seri / alias dengan anime ini
+            const sameSeries = candidates.find(w =>
+                !isGenericWaifuOrigin(w.anime_asal) && doesWaifuMatchAnimeSeries(w.anime_asal, targetTitles)
+            );
+            if (sameSeries) return sameSeries;
+
+            // 2. Jika tidak ada yang seri-nya cocok, hanya izinkan waifu yang belum punya asal anime spesifik
+            //    JANGAN pernah menimpa/mencocokkan waifu dari anime lain yang kebetulan namanya sama (mis. Nemesis).
+            const genericMatch = candidates.find(w => isGenericWaifuOrigin(w.anime_asal));
+            return genericMatch || null;
+        }
+
+        async function syncMatchedWaifusWithAnimeChars(chars, animeTitle, opts = {}) {
+            if (!Array.isArray(chars) || !chars.length || !Array.isArray(allWaifus) || !allWaifus.length) return 0;
+            const { silentRefresh = false, syncGallery = false, animeTitles = [] } = opts;
+            const targetTitles = [animeTitle, ...(Array.isArray(animeTitles) ? animeTitles : [])].filter(Boolean);
+            const updates = [];
+
+            chars.forEach((ch) => {
+                const w = findExistingWaifuByCharName(ch.name, animeTitle, animeTitles);
+                if (!w) return;
+                const curOrigin = String(w.anime_asal || '').trim();
+                const isGenericOrigin = isGenericWaifuOrigin(curOrigin);
+
+                // Pengaman ganda: jika asal anime sudah terisi dan berbeda seri, jangan pernah ubah
+                if (!isGenericOrigin && targetTitles.length && !doesWaifuMatchAnimeSeries(curOrigin, targetTitles)) {
+                    return;
+                }
+
+                const curPict = String(w.pict_path || '').trim();
+                const curOfficial = String(w.official_pict_url || '').trim();
+                const chImg = String(ch.image_url || '').trim();
+                const isValidRemoteImg = Boolean(chImg && chImg.startsWith('http') && !chImg.includes('dicebear.com'));
+                const isCustomLocalPict = Boolean(curPict && !curPict.startsWith('http') && !curPict.includes('dicebear.com'));
+
+                const needOfficial = Boolean(isValidRemoteImg && curOfficial !== chImg);
+                const needPictUpdate = Boolean(isValidRemoteImg && !isCustomLocalPict && curPict !== chImg);
+                const needOrigin = Boolean(animeTitle && isGenericOrigin);
+
+                if (needOfficial || needPictUpdate || needOrigin || (syncGallery && isValidRemoteImg)) {
+                    updates.push({
+                        id: Number(w.id),
+                        anime_asal: needOrigin ? animeTitle : curOrigin,
+                        official_pict_url: (needOfficial || needPictUpdate || syncGallery) ? chImg : curOfficial,
+                        force_origin: false,
+                        sync_gallery: Boolean(syncGallery)
+                    });
+                }
+            });
+
+            if (!updates.length) return 0;
+            try {
+                const res = await fetch('api.php?action=sync_waifu_character_links', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ items: updates })
+                });
+                const json = await res.json();
+                if (!res.ok || !json || !json.success || !Array.isArray(json.updated) || !json.updated.length) return 0;
+
+                json.updated.forEach((u) => {
+                    const memW = allWaifus.find(item => Number(item.id) === Number(u.id));
+                    if (memW) {
+                        memW.anime_asal = u.anime_asal;
+                        if (u.pict_path !== undefined) memW.pict_path = u.pict_path;
+                        memW.official_pict_url = u.official_pict_url;
+                    }
+                });
+                if (!silentRefresh) {
+                    if (typeof markLocalSyncChange === 'function') markLocalSyncChange('waifu');
+                    if (typeof renderWaifuSubControls === 'function') renderWaifuSubControls();
+                    if (typeof renderWaifus === 'function') renderWaifus();
+                }
+                return json.updated.length;
+            } catch (_) {
+                return 0;
+            }
         }
 
         function renderAnimeCharacterSkeletons(container, count = 4, compact = false) {
@@ -10333,7 +11639,7 @@
 
                 let actionHtml = '';
                 if (allowQuickWaifu) {
-                    const savedWaifu = findExistingWaifuByCharName(ch.name);
+                    const savedWaifu = findExistingWaifuByCharName(ch.name, currentDetailAnimeTitle, currentDetailAnimeTitles);
                     if (savedWaifu) {
                         actionHtml = `<button type="button" class="anime-char-btn btn-saved-waifu" onclick="handleAnimeCharWaifuAction(${idx})">✓ Di Waifu</button>`;
                     } else {
@@ -10439,8 +11745,17 @@
 
                 currentDetailAnimeChars = Array.isArray(res.data) ? res.data : [];
                 currentDetailAnimeTitle = animeData.judul || '';
+                currentDetailAnimeTitles = Array.isArray(res.anime_titles) ? res.anime_titles : [];
                 if (countEl) countEl.textContent = String(currentDetailAnimeChars.length);
                 renderAnimeCharacterStrip(listEl, currentDetailAnimeChars, { compact: false, allowQuickWaifu: true });
+                syncMatchedWaifusWithAnimeChars(currentDetailAnimeChars, currentDetailAnimeTitle, {
+                    syncGallery: true,
+                    animeTitles: currentDetailAnimeTitles
+                }).then(() => {
+                    if (lastDetailAnimeContext.id > 0 && typeof markAnimeIdSynced === 'function') {
+                        markAnimeIdSynced(lastDetailAnimeContext.id, true);
+                    }
+                });
             } catch (_) {
                 if (requestSeq !== animeDetailRequestSeq) return;
                 currentDetailAnimeChars = [];
@@ -10467,7 +11782,7 @@
             const ch = currentDetailAnimeChars[idx];
             if (!ch) return;
 
-            const existingWaifu = findExistingWaifuByCharName(ch.name);
+            const existingWaifu = findExistingWaifuByCharName(ch.name, currentDetailAnimeTitle, currentDetailAnimeTitles);
             document.getElementById('detail-modal-anime')?.classList.remove('open');
 
             if (existingWaifu) {
@@ -10535,6 +11850,11 @@
             imgEl.style.opacity = '0';
             imgLoadingEl?.classList.remove('hidden');
             document.getElementById('det-anime-judul').textContent = '';
+            const detGenresEl = document.getElementById('det-anime-genres');
+            if (detGenresEl) {
+                detGenresEl.innerHTML = '';
+                detGenresEl.classList.add('hidden');
+            }
             document.getElementById('det-anime-eps').textContent = '';
             currentDetailAnimeChars = [];
             currentDetailAnimeTitle = '';
@@ -10563,6 +11883,16 @@
             document.getElementById('det-anime-judul').textContent = a.judul;
             document.getElementById('det-anime-status').textContent = labels[a.status];
             document.getElementById('det-anime-status').className = `status-badge status-${a.status} mb-3 inline-block`;
+            if (detGenresEl) {
+                const genresList = parseAnimeGenresList(a.genres);
+                if (genresList.length > 0) {
+                    detGenresEl.innerHTML = genresList.map(g => `<span class="lg-glass-chip det-genre-chip">${escHtml(g)}</span>`).join('');
+                    detGenresEl.classList.remove('hidden');
+                } else {
+                    detGenresEl.innerHTML = '';
+                    detGenresEl.classList.add('hidden');
+                }
+            }
             document.getElementById('det-anime-eps').textContent = `${a.eps_nonton} / ${a.eps_total || '?'} Episode (${pct}%)`;
 
             // Langsung isi tanpa delay atau animasi
@@ -10585,6 +11915,13 @@
             pictEl.style.opacity = '0';
             pictLoadingEl?.classList.remove('hidden');
             document.getElementById('det-waifu-nama').textContent = '';
+            const detWaifuAnimeEl = document.getElementById('det-waifu-anime');
+            if (detWaifuAnimeEl) detWaifuAnimeEl.textContent = '';
+            const detWaifuSeriesEl = document.getElementById('det-waifu-series-links');
+            if (detWaifuSeriesEl) {
+                detWaifuSeriesEl.innerHTML = '';
+                detWaifuSeriesEl.classList.add('hidden');
+            }
             document.getElementById('det-waifu-bio').textContent = '';
             if (galleryContainer) galleryContainer.innerHTML = '';
 
@@ -10614,6 +11951,33 @@
             };
             pictEl.src = pict;
             document.getElementById('det-waifu-nama').textContent = w.nama;
+            if (detWaifuAnimeEl) {
+                detWaifuAnimeEl.textContent = w.anime_asal || '';
+            }
+            if (detWaifuSeriesEl) {
+                const seriesAnimes = getSeriesAnimesForTitle(w.anime_asal || '');
+                const extraParts = String(w.anime_asal || '').split('•').map(s => s.trim()).filter(Boolean);
+                if (seriesAnimes.length > 0) {
+                    const animeChips = seriesAnimes.map(a => `
+                        <button type="button" onclick="openAnimeFromWaifuDetail(${a.id})"
+                            class="lg-glass-chip det-genre-chip hover:opacity-90 cursor-pointer">
+                            🎬 ${escHtml(a.judul)}
+                        </button>
+                    `).join('');
+                    detWaifuSeriesEl.innerHTML = animeChips;
+                    detWaifuSeriesEl.classList.remove('hidden');
+                } else if (w.anime_asal && String(w.anime_asal).trim().toLowerCase() !== 'unknown origin') {
+                    const safeOrigin = normalizeAnimeSeriesBase(extraParts[0] || w.anime_asal).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                    detWaifuSeriesEl.innerHTML = `
+                        <span class="lg-glass-chip det-genre-chip opacity-75">Belum ada di Daftar Anime</span>
+                        <button type="button" onclick="openAddAnimeFromWaifuOrigin('${safeOrigin}')"
+                            class="lg-glass-chip det-genre-chip cursor-pointer hover:opacity-90">
+                            ＋ Tambah ke Anime
+                        </button>
+                    `;
+                    detWaifuSeriesEl.classList.remove('hidden');
+                }
+            }
             document.getElementById('det-waifu-bio').textContent = w.bio || 'No description.';
 
             // Tampilkan semua koleksi foto ART
@@ -10720,8 +12084,89 @@
         window.openLiquidDropdown = openLiquidDropdown;
         window.closeLiquidDropdown = closeLiquidDropdown;
 
+        window.enhanceLiquidBubbleSwitcher = function (container) {
+            if (!container) return;
+            const thumb = container.querySelector('.layer, .bnav-layer, .lg-dash-switch-thumb, .lg-theme-switch-thumb, .auth-tab-slider');
+            if (!thumb) return;
+
+            if (!thumb.querySelector('.lg-bubble-shadow')) {
+                const shadow = document.createElement('span');
+                shadow.className = 'lg-bubble-shadow';
+                shadow.setAttribute('aria-hidden', 'true');
+
+                const liquids = document.createElement('span');
+                liquids.className = 'lg-bubble-liquids';
+                liquids.setAttribute('aria-hidden', 'true');
+                const blob = document.createElement('span');
+                blob.className = 'lg-bubble-goo-blob';
+                liquids.appendChild(blob);
+
+                const cover = document.createElement('span');
+                cover.className = 'lg-bubble-cover';
+                cover.setAttribute('aria-hidden', 'true');
+
+                const rim = document.createElement('span');
+                rim.className = 'lg-bubble-rim';
+                rim.setAttribute('aria-hidden', 'true');
+
+                thumb.appendChild(shadow);
+                thumb.appendChild(liquids);
+                thumb.appendChild(cover);
+                thumb.appendChild(rim);
+            } else if (!thumb.querySelector('.lg-bubble-rim')) {
+                const rim = document.createElement('span');
+                rim.className = 'lg-bubble-rim';
+                rim.setAttribute('aria-hidden', 'true');
+                thumb.appendChild(rim);
+            }
+
+            if (container.dataset.lgBubbleBound === '1') return;
+            container.dataset.lgBubbleBound = '1';
+
+            const releaseBubble = () => {
+                if (!container.classList.contains('is-dragging')) {
+                    container.classList.remove('is-bubble-active');
+                    container.style.setProperty('--lg-delta', '0');
+                }
+            };
+
+            container.addEventListener('pointerdown', () => {
+                if (document.body.classList.contains('reduce-motion')) return;
+                clearTimeout(container._lgBubbleTimer);
+                container.classList.add('is-bubble-active');
+            }, { passive: true });
+
+            const isBottomNav = container.id === 'bottom-nav-switcher';
+
+            container.addEventListener('pointerup', () => {
+                clearTimeout(container._lgBubbleTimer);
+                container._lgBubbleTimer = setTimeout(releaseBubble, isBottomNav ? 180 : 120);
+            }, { passive: true });
+
+            container.addEventListener('pointercancel', releaseBubble, { passive: true });
+
+            container.addEventListener('change', () => {
+                window.triggerLiquidBubblePulse(container, isBottomNav ? 280 : 150);
+            });
+        };
+
+        window.triggerLiquidBubblePulse = function (container, durationMs = 280) {
+            if (!container || document.body.classList.contains('reduce-motion')) return;
+            window.enhanceLiquidBubbleSwitcher(container);
+            clearTimeout(container._lgBubbleTimer);
+            container.classList.add('is-bubble-active');
+            container._lgBubbleTimer = setTimeout(() => {
+                if (!container.classList.contains('is-dragging')) {
+                    container.classList.remove('is-bubble-active');
+                    container.style.setProperty('--lg-delta', '0');
+                }
+            }, durationMs);
+        };
+
         window.initDraggableLiquidSwitcher = function (container, customOpts = {}) {
-            if (!container || container.dataset.lgDragReady === '1') return;
+            if (!container) return;
+            window.enhanceLiquidBubbleSwitcher(container);
+            if (container.dataset.lgDragReady === '1') return;
             container.dataset.lgDragReady = '1';
             container.classList.add('lg-draggable-switcher');
             container.setAttribute('data-prevent-page-swipe', 'true');
@@ -10773,6 +12218,8 @@
             };
 
             let startX = 0;
+            let lastMoveX = 0;
+            let smoothedDelta = 0;
             let startThumbLeft = 0;
             let activeIdx = 0;
             let dragging = false;
@@ -10804,12 +12251,18 @@
                 activeIdx = getActiveIndex(items);
                 pointerId = e.pointerId;
                 startX = e.clientX;
+                lastMoveX = e.clientX;
+                smoothedDelta = 0;
                 dragging = true;
                 hasDragged = false;
                 edgeHit = '';
 
                 if (typeof thumb.getAnimations === 'function') {
-                    thumb.getAnimations().forEach(a => a.cancel());
+                    thumb.getAnimations().forEach(a => {
+                        if (typeof CSSAnimation !== 'undefined' && a instanceof CSSAnimation) {
+                            a.cancel();
+                        }
+                    });
                 }
 
                 const cs = window.getComputedStyle(container);
@@ -10839,21 +12292,28 @@
                     try { container.setPointerCapture(e.pointerId); } catch (_) { }
                 }
 
+                const instantStep = e.clientX - lastMoveX;
+                lastMoveX = e.clientX;
+                smoothedDelta = (smoothedDelta * 0.72) + (Math.min(8, Math.abs(instantStep) * 0.55) * 0.28);
+
                 const trackWidth = Math.max(container.clientWidth, container.scrollWidth || 0);
                 const rawLeft = startThumbLeft + dx;
                 let clampedLeft = rawLeft;
                 edgeHit = '';
                 if (rawLeft < minLeft) {
-                    const over = Math.min(3, (minLeft - rawLeft) * 0.12);
+                    const over = Math.min(4, (minLeft - rawLeft) * 0.14);
                     clampedLeft = Math.max(0, minLeft - over);
                     edgeHit = 'left';
                 } else if (rawLeft > maxLeft) {
-                    const over = Math.min(3, (rawLeft - maxLeft) * 0.12);
+                    const over = Math.min(4, (rawLeft - maxLeft) * 0.14);
                     clampedLeft = Math.min(trackWidth - thumb.offsetWidth, maxLeft + over);
                     edgeHit = 'right';
                 }
 
                 currentThumbLeft = clampedLeft;
+                const rimAngle = (135 + Math.max(-55, Math.min(55, dx * 0.65))).toFixed(1) + 'deg';
+                container.style.setProperty('--lg-delta', smoothedDelta.toFixed(2));
+                container.style.setProperty('--lg-rim-angle', rimAngle);
                 if (!moveRaf) {
                     moveRaf = requestAnimationFrame(() => {
                         moveRaf = null;
@@ -10861,7 +12321,6 @@
                         const activeThumb = getThumb();
                         if (activeThumb) {
                             activeThumb.style.left = currentThumbLeft + 'px';
-                            activeThumb.style.transform = 'scaleX(1.03)';
                         }
                     });
                 }
@@ -10887,6 +12346,9 @@
                 }
 
                 container.classList.remove('is-dragging');
+                container.classList.remove('is-bubble-active');
+                container.style.setProperty('--lg-delta', '0');
+                container.style.setProperty('--lg-rim-angle', '135deg');
                 const thumbWidth = thumb ? thumb.offsetWidth : 0;
                 const thumbCenter = currentThumbLeft + thumbWidth / 2;
                 let bestIdx = activeIdx;
@@ -10987,15 +12449,9 @@
                             thumb.style.left = '';
                             thumb.style.transform = '';
                         }
-                        setTimeout(() => container.classList.remove('lg-drag-snap'), 260);
+                        setTimeout(() => container.classList.remove('lg-drag-snap'), 320);
                     }
-                    if (edgeHit === 'left') {
-                        pulseClass('hit-edge-left', 400);
-                    } else if (edgeHit === 'right') {
-                        pulseClass('hit-edge-right', 400);
-                    } else {
-                        pulseClass('press-bounce', 340);
-                    }
+                    // Biarkan scale droplet settle dengan mulus tanpa memicu keyframe kedua yang bikin jitter
                 }
 
                 // Suppress any trailing native click from the drag gesture AFTER activateItem ran
@@ -11044,6 +12500,11 @@
             if (waifuMenu && waifuBtn && !waifuMenu.contains(e.target) && !waifuBtn.contains(e.target)) {
                 closeLiquidDropdown(waifuMenu, waifuBtn);
             }
+            const originMenu = document.getElementById('waifu-origin-menu');
+            const originBtn = document.getElementById('waifu-origin-btn');
+            if (originMenu && originBtn && !originMenu.contains(e.target) && !originBtn.contains(e.target)) {
+                closeLiquidDropdown(originMenu, originBtn);
+            }
         });
 
         window.addEventListener('keydown', function (e) {
@@ -11056,10 +12517,187 @@
                         ? document.querySelector('[onclick="toggleCustomDropdown()"]')
                         : (menu.id === 'waifu-custom-sort-menu'
                             ? document.querySelector('[onclick="toggleWaifuCustomDropdown()"]')
-                            : null));
+                            : (menu.id === 'waifu-origin-menu'
+                                ? document.getElementById('waifu-origin-btn')
+                                : null)));
                 closeLiquidDropdown(menu, btn);
             });
+            const statsModal = document.getElementById('genre-stats-modal');
+            if (statsModal && statsModal.classList.contains('open')) {
+                statsModal.classList.remove('open');
+            }
         });
+
+        function openGenreStatsModal() {
+            const modal = document.getElementById('genre-stats-modal');
+            if (!modal) return;
+
+            const ratioGrid = document.getElementById('stats-fav-ratio-grid');
+            const genreBars = document.getElementById('stats-top-genres-bars');
+            const waifuOriginBars = document.getElementById('stats-top-waifu-origins-bars');
+
+            const totalA = allAnimes.length;
+            const favA = allAnimes.filter(a => Number(a.is_fav) === 1).length;
+            const pctFavA = totalA > 0 ? Math.round((favA / totalA) * 100) : 0;
+
+            const totalW = allWaifus.length;
+            const favW = allWaifus.filter(w => Number(w.is_fav) === 1).length;
+            const pctFavW = totalW > 0 ? Math.round((favW / totalW) * 100) : 0;
+
+            if (ratioGrid) {
+                ratioGrid.innerHTML = `
+                    <div class="stats-ratio-card">
+                        <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                            <span>Anime Favorit</span>
+                            <span>${pctFavA}%</span>
+                        </div>
+                        <div class="stats-bar-track mb-1.5">
+                            <div class="stats-bar-fill" style="width:${pctFavA}%"></div>
+                        </div>
+                        <p class="text-[11px] opacity-70">${favA} dari ${totalA} judul</p>
+                    </div>
+                    <div class="stats-ratio-card">
+                        <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                            <span>Waifu Favorit</span>
+                            <span>${pctFavW}%</span>
+                        </div>
+                        <div class="stats-bar-track mb-1.5">
+                            <div class="stats-bar-fill" style="width:${pctFavW}%"></div>
+                        </div>
+                        <p class="text-[11px] opacity-70">${favW} dari ${totalW} karakter</p>
+                    </div>
+                `;
+            }
+
+            const buildInteractiveLineChartHtml = (items, handlerName, unitLabel, gradId, accentColor) => {
+                const W = 440;
+                const H = 162;
+                const padL = 24;
+                const padR = 24;
+                const padT = 26;
+                const padB = 34;
+                const plotW = W - padL - padR;
+                const plotH = H - padT - padB;
+                const maxVal = Math.max(1, ...items.map(it => Number(it.count || 0)));
+
+                const coords = items.map((it, i) => {
+                    const x = items.length === 1
+                        ? padL + plotW / 2
+                        : padL + (i / (items.length - 1)) * plotW;
+                    const y = padT + plotH - ((Number(it.count || 0) / maxVal) * plotH);
+                    const shortLabel = it.label.length > 9 ? it.label.slice(0, 8) + '…' : it.label;
+                    const safeKey = String(it.key || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                    return { x, y, count: it.count, label: it.label, shortLabel, safeKey };
+                });
+
+                const linePoints = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+                const areaPath = coords.length > 1
+                    ? `M ${coords[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} ` +
+                      coords.map(c => `L ${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ') +
+                      ` L ${coords[coords.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`
+                    : '';
+
+                const gridLines = [0, 0.5, 1].map((r) => {
+                    const gy = (padT + plotH * (1 - r)).toFixed(1);
+                    return `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 3" />`;
+                }).join('');
+
+                const nodesSvg = coords.map((c) => `
+                    <g class="stats-line-node" onclick="${handlerName}('${c.safeKey}')">
+                        <title>${escHtml(c.label)} (${c.count} ${unitLabel})</title>
+                        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="13" fill="transparent"></circle>
+                        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="8" fill="${accentColor}" fill-opacity="0.2"></circle>
+                        <circle class="node-dot" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="5" fill="${accentColor}" stroke="var(--surface-solid, #121622)" stroke-width="2"></circle>
+                        <text x="${c.x.toFixed(1)}" y="${(c.y - 10).toFixed(1)}" text-anchor="middle" fill="var(--text-main)" font-size="10" font-weight="800">${c.count}</text>
+                        <text x="${c.x.toFixed(1)}" y="${(H - 10).toFixed(1)}" text-anchor="middle" fill="var(--text-soft)" font-size="9.5" font-weight="700">${escHtml(c.shortLabel)}</text>
+                    </g>
+                `).join('');
+
+                const chipsHtml = coords.map((c, idx) => `
+                    <button type="button" class="stats-line-chip" onclick="${handlerName}('${c.safeKey}')">
+                        <span class="opacity-65">#${idx + 1}</span>
+                        <span>${escHtml(c.label)}</span>
+                        <span class="opacity-70">(${c.count})</span>
+                    </button>
+                `).join('');
+
+                return `
+                    <div class="stats-line-card">
+                        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto overflow-visible" style="color: var(--text-soft);">
+                            <defs>
+                                <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="${accentColor}" stop-opacity="0.34" />
+                                    <stop offset="100%" stop-color="${accentColor}" stop-opacity="0.02" />
+                                </linearGradient>
+                            </defs>
+                            ${gridLines}
+                            ${areaPath ? `<path d="${areaPath}" fill="url(#${gradId})" />` : ''}
+                            ${coords.length > 1 ? `<polyline fill="none" stroke="${accentColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${linePoints}" />` : ''}
+                            ${nodesSvg}
+                        </svg>
+                        <div class="flex flex-wrap gap-1.5 mt-2 pt-2 border-t" style="border-color: var(--border-subtle);">
+                            ${chipsHtml}
+                        </div>
+                    </div>
+                `;
+            };
+
+            const isLightMode = document.body.classList.contains('theme-light');
+            const isDarkMode = document.body.classList.contains('theme-dark');
+            const genreAccent = isLightMode ? '#0f172a' : (isDarkMode ? '#e2e8f0' : '#a855f7');
+            const waifuAccent = isLightMode ? '#334155' : (isDarkMode ? '#cbd5e1' : '#ec4899');
+
+            if (genreBars) {
+                const genres = (typeof getAvailableAnimeGenres === 'function')
+                    ? getAvailableAnimeGenres().slice().sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)).slice(0, 8)
+                    : [];
+                if (!genres.length) {
+                    genreBars.innerHTML = `<p class="text-xs opacity-65 py-2">Belum ada data genre di daftar anime.</p>`;
+                } else {
+                    genreBars.innerHTML = buildInteractiveLineChartHtml(genres, 'jumpToGenreFromStats', 'anime', 'gradTopGenres', genreAccent);
+                }
+            }
+
+            if (waifuOriginBars) {
+                const origins = (typeof getAvailableWaifuOrigins === 'function')
+                    ? getAvailableWaifuOrigins().slice().sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)).slice(0, 5)
+                    : [];
+                if (!origins.length) {
+                    waifuOriginBars.innerHTML = `<p class="text-xs opacity-65 py-2">Belum ada data asal anime di daftar waifu.</p>`;
+                } else {
+                    waifuOriginBars.innerHTML = buildInteractiveLineChartHtml(origins, 'jumpToWaifuOriginFromStats', 'karakter', 'gradTopWaifus', waifuAccent);
+                }
+            }
+
+            modal.classList.add('open');
+        }
+
+        function closeGenreStatsModal(event) {
+            const modal = document.getElementById('genre-stats-modal');
+            if (!modal) return;
+            if (!event || event.target === modal) {
+                modal.classList.remove('open');
+            }
+        }
+
+        function jumpToGenreFromStats(genreKey) {
+            closeGenreStatsModal();
+            selectedAnimeGenres.clear();
+            selectedAnimeGenres.add(String(genreKey || '').toLowerCase());
+            currentFilter = 'all';
+            animeState.page = 1;
+            if (typeof showPage === 'function') showPage('anime');
+            setAnimeControlMode('genre');
+        }
+
+        function jumpToWaifuOriginFromStats(originKey) {
+            closeGenreStatsModal();
+            waifuOriginFilter = String(originKey || 'all').toLowerCase();
+            waifuState.page = 1;
+            if (typeof showPage === 'function') showPage('waifu');
+            renderWaifuSubControls();
+            renderWaifus();
+        }
 
         document.addEventListener('DOMContentLoaded', () => {
             ['switcher-anime', 'switcher-waifu', 'switcher-fav', 'dashboard-theme-switch'].forEach((id) => {
@@ -11084,12 +12722,16 @@
                     radio.addEventListener('change', () => {
                         if (radio.checked) {
                             const newIdx = (index + 1).toString();
+                            clearTimeout(switcher._cPrevResetTimer);
                             if (switcher.dataset.fromDrag === '1') {
                                 switcher.setAttribute('c-previous', newIdx);
                                 previousIndex = newIdx;
                             } else {
                                 switcher.setAttribute('c-previous', previousIndex);
                                 previousIndex = newIdx;
+                                switcher._cPrevResetTimer = setTimeout(() => {
+                                    switcher.setAttribute('c-previous', newIdx);
+                                }, 340);
                             }
                         }
                     });
@@ -11158,10 +12800,36 @@
                     <h3 id="det-waifu-nama" class="text-2xl font-bold text-white"></h3>
                     <span id="det-waifu-umur" class="text-pink-400 font-semibold"></span>
                 </div>
-                <p id="det-waifu-anime" class="text-purple-300 text-sm mb-4"></p>
+                <p id="det-waifu-anime" class="text-purple-300 text-sm mb-2"></p>
+                <div id="det-waifu-series-links" class="flex flex-wrap gap-1.5 mb-4 hidden"></div>
                 <p id="det-waifu-bio" class="text-gray-400 text-sm leading-relaxed mb-6 italic"></p>
 
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="genre-stats-modal" class="modal-overlay" onclick="closeGenreStatsModal(event)">
+        <div class="modal-box max-w-lg w-full max-h-[88vh] overflow-y-auto p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-3 mb-4">
+                <div>
+                    <p class="text-[10px] font-extrabold uppercase tracking-widest opacity-60">Collection Insights</p>
+                    <h3 class="text-xl font-extrabold" style="font-family: 'Nunito', sans-serif; color: var(--text-main);">
+                        📊 Statistik Koleksi &amp; Genre
+                    </h3>
+                </div>
+                <button type="button" onclick="closeGenreStatsModal()"
+                    class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold border transition-all"
+                    style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-main);">✕</button>
+            </div>
+            <div id="stats-fav-ratio-grid" class="grid grid-cols-2 gap-2.5 mb-5"></div>
+            <div class="mb-5">
+                <p class="text-xs font-extrabold uppercase tracking-wider mb-2 opacity-75">Top Genre Anime (Klik untuk Filter)</p>
+                <div id="stats-top-genres-bars"></div>
+            </div>
+            <div>
+                <p class="text-xs font-extrabold uppercase tracking-wider mb-2 opacity-75">Top Asal Anime Waifu (Klik untuk Filter)</p>
+                <div id="stats-top-waifu-origins-bars"></div>
             </div>
         </div>
     </div>
@@ -11503,6 +13171,568 @@
                     }
                 });
             }
+
+            // === EXPORT & IMPORT DATA (MAL XML / JSON / CSV) ===
+            const btnExportMal = document.getElementById('btn-export-mal-xml');
+            const btnExportJson = document.getElementById('btn-export-vault-json');
+            const btnImportData = document.getElementById('btn-import-data');
+            const importFileInput = document.getElementById('vault-import-file-input');
+
+            const triggerVaultDownload = (url, label) => {
+                const a = document.createElement('a');
+                a.href = url;
+                a.rel = 'noopener';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                if (typeof showToast === 'function') {
+                    showToast(`Mengunduh ${label}...`);
+                }
+            };
+
+            if (btnExportMal) {
+                btnExportMal.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    setPanelOpen(false, () => {
+                        triggerVaultDownload('api.php?action=export_mal_xml', 'Export MyAnimeList (.xml)');
+                    });
+                });
+            }
+
+            if (btnExportJson) {
+                btnExportJson.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    setPanelOpen(false, () => {
+                        triggerVaultDownload('api.php?action=export_vault_json', 'Backup Vault (.json)');
+                    });
+                });
+            }
+
+            if (btnImportData && importFileInput) {
+                btnImportData.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    importFileInput.click();
+                });
+
+                importFileInput.addEventListener('change', async (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+
+                    const origText = btnImportData.textContent;
+                    btnImportData.disabled = true;
+                    btnImportData.textContent = 'Mengimpor data...';
+
+                    try {
+                        const fd = new FormData();
+                        fd.append('import_file', file);
+                        const res = await fetch('api.php?action=import_data', {
+                            method: 'POST',
+                            body: fd,
+                            credentials: 'same-origin'
+                        });
+                        const data = await res.json();
+                        if (!res.ok || !data || !data.success) {
+                            throw new Error((data && data.message) || 'Gagal mengimpor file');
+                        }
+
+                        if (Number(data.needs_enrich || 0) > 0) {
+                            btnImportData.textContent = 'Melengkapi poster...';
+                            let afterId = 0;
+                            for (let batch = 0; batch < 40; batch++) {
+                                const eRes = await fetch(`api.php?action=enrich_missing_anime_meta&after_id=${afterId}`, {
+                                    credentials: 'same-origin'
+                                });
+                                const eData = await eRes.json();
+                                if (!eData || !eData.success || eData.done || !eData.next_after_id || eData.next_after_id <= afterId) {
+                                    break;
+                                }
+                                afterId = eData.next_after_id;
+                            }
+                        }
+
+                        if (typeof markLocalSyncChange === 'function') {
+                            markLocalSyncChange('anime');
+                            markLocalSyncChange('waifu');
+                        }
+                        if (typeof loadAnimes === 'function') await loadAnimes(true);
+                        if (typeof loadWaifus === 'function') await loadWaifus(true);
+
+                        setPanelOpen(false);
+                        const summaryParts = [];
+                        if (data.anime_added) summaryParts.push(`+${data.anime_added} anime`);
+                        if (data.anime_updated) summaryParts.push(`~${data.anime_updated} update`);
+                        if (data.waifu_added) summaryParts.push(`+${data.waifu_added} waifu`);
+                        if (data.waifu_updated) summaryParts.push(`~${data.waifu_updated} waifu update`);
+                        if (typeof showToast === 'function') {
+                            showToast(`Import selesai (${summaryParts.join(', ') || 'selesai'}).`);
+                        }
+                    } catch (err) {
+                        if (typeof showToast === 'function') {
+                            showToast(err.message || 'Gagal import data.', true);
+                        }
+                    } finally {
+                        btnImportData.disabled = false;
+                        btnImportData.textContent = origText;
+                        importFileInput.value = '';
+                    }
+                });
+            }
+
+            // === SINKRONISASI BERTAHAP ANIME & WAIFU (LINTAS PERANGKAT LAPTOP <-> HP) ===
+            const SYNCED_ANIMES_STORAGE_KEY = 'awv_synced_anime_ids_v1';
+            const btnSyncInc = document.getElementById('btn-sync-incremental');
+            const btnSyncFull = document.getElementById('btn-sync-full');
+            const pendingHintEl = document.getElementById('vault-sync-pending-hint');
+            const historyTextEl = document.getElementById('vault-sync-history-text');
+            const syncBox = document.getElementById('vault-sync-progress-box');
+            const syncStatusEl = document.getElementById('vault-sync-status-text');
+            const syncEtaEl = document.getElementById('vault-sync-eta-text');
+            const syncFillEl = document.getElementById('vault-sync-progress-fill');
+            const btnCancelSync = document.getElementById('btn-cancel-sync-all');
+            const failedBoxEl = document.getElementById('vault-sync-failed-box');
+            const failedTitleEl = document.getElementById('vault-sync-failed-title');
+            const failedListEl = document.getElementById('vault-sync-failed-list');
+            const btnCloseFailed = document.getElementById('btn-close-sync-failed');
+            let cancelVaultSync = false;
+            let isVaultSyncRunning = false;
+            let localActiveRunId = '';
+            let syncPersistTimer = null;
+
+            if (btnCloseFailed && failedBoxEl) {
+                btnCloseFailed.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    failedBoxEl.classList.add('hidden');
+                });
+            }
+
+            window.getSyncedAnimeIdSet = function () {
+                try {
+                    const raw = JSON.parse(localStorage.getItem(SYNCED_ANIMES_STORAGE_KEY) || '[]');
+                    return new Set(Array.isArray(raw) ? raw.map(Number).filter(n => n > 0) : []);
+                } catch (_) {
+                    return new Set();
+                }
+            };
+
+            window.saveSyncedAnimeIdSet = function (set) {
+                try {
+                    localStorage.setItem(SYNCED_ANIMES_STORAGE_KEY, JSON.stringify(Array.from(set)));
+                } catch (_) { }
+            };
+
+            function renderFailedSyncItems(failedItems = []) {
+                if (!failedBoxEl || !failedListEl) return;
+                if (Array.isArray(failedItems) && failedItems.length > 0) {
+                    if (failedTitleEl) failedTitleEl.textContent = `⚠️ Belum tersinkron (${failedItems.length}):`;
+                    failedListEl.innerHTML = failedItems.map(item =>
+                        `<li class="truncate" title="${escHtml(item.title)} — ${escHtml(item.reason || '')}">• <span class="font-bold">${escHtml(item.title)}</span>${item.reason ? ` <span class="opacity-65">(${escHtml(item.reason)})</span>` : ''}</li>`
+                    ).join('');
+                    failedBoxEl.classList.remove('hidden');
+                } else {
+                    failedListEl.innerHTML = '';
+                    failedBoxEl.classList.add('hidden');
+                }
+            }
+
+            function renderSyncHistoryBanner(state = {}) {
+                if (!historyTextEl) return;
+                const summary = String(state.last_summary || '').trim();
+                const at = String(state.last_run_at || '').trim();
+                const modeLabel = state.last_mode === 'full' ? 'Full Sinkron' : (state.last_mode === 'incremental' ? 'Sinkron Beberapa' : '');
+                if (!summary && !at) {
+                    historyTextEl.classList.add('hidden');
+                    historyTextEl.textContent = '';
+                    return;
+                }
+                const prefix = [modeLabel, at].filter(Boolean).join(' • ');
+                historyTextEl.textContent = `Riwayat terakhir${prefix ? ` (${prefix})` : ''}: ${summary || 'Selesai'}`;
+                historyTextEl.classList.remove('hidden');
+            }
+
+            window.saveVaultSyncStateToServer = async function (patch = {}, bumpSettings = true) {
+                if (document.body.classList.contains('auth-locked')) return null;
+                try {
+                    const bodyPayload = Object.assign({}, patch, { bump_settings: Boolean(bumpSettings) });
+                    const res = await fetch('api.php?action=save_vault_sync_state', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'same-origin',
+                        body: JSON.stringify(bodyPayload)
+                    });
+                    if (!res.ok) return null;
+                    const data = await res.json();
+                    if (bumpSettings && typeof markLocalSyncChange === 'function') {
+                        markLocalSyncChange('settings');
+                    }
+                    return data && data.state ? data.state : null;
+                } catch (_) {
+                    return null;
+                }
+            };
+
+            window.loadVaultSyncStateFromServer = async function () {
+                if (document.body.classList.contains('auth-locked')) return null;
+                try {
+                    const res = await fetch(`api.php?action=get_vault_sync_state&_sync=${Date.now()}`, {
+                        credentials: 'same-origin',
+                        cache: 'no-store'
+                    });
+                    if (!res.ok) return null;
+                    const data = await res.json();
+                    const state = data && data.state ? data.state : null;
+                    if (!state) return null;
+
+                    if (!isVaultSyncRunning) {
+                        const serverIds = new Set(Array.isArray(state.synced_ids) ? state.synced_ids.map(Number).filter(n => n > 0) : []);
+                        window.saveSyncedAnimeIdSet(serverIds);
+                        window.updateSyncPendingHint();
+                        renderSyncHistoryBanner(state);
+                        renderFailedSyncItems(state.failed_items || []);
+
+                        if (state.is_running && state.active_run_id && state.active_run_id !== localActiveRunId) {
+                            const done = Number(state.progress_done || 0);
+                            const total = Math.max(1, Number(state.progress_total || 1));
+                            const pct = Math.min(98, Math.max(4, Math.round((done / total) * 100)));
+                            if (syncBox) syncBox.classList.remove('hidden');
+                            if (syncFillEl) syncFillEl.style.width = pct + '%';
+                            if (syncStatusEl) {
+                                syncStatusEl.textContent = `Perangkat lain (${done}/${total}): ${state.progress_title || 'Menyinkronkan...'}`;
+                            }
+                            if (syncEtaEl) {
+                                syncEtaEl.textContent = state.progress_eta || 'Sedang berjalan di perangkat lain...';
+                            }
+                            if (btnCancelSync) btnCancelSync.classList.add('hidden');
+                            if (btnSyncInc) btnSyncInc.disabled = true;
+                            if (btnSyncFull) btnSyncFull.disabled = true;
+                        } else {
+                            if (btnCancelSync) btnCancelSync.classList.remove('hidden');
+                            if (btnSyncInc) btnSyncInc.disabled = false;
+                            if (btnSyncFull) btnSyncFull.disabled = false;
+                            if (syncBox && !syncBox.classList.contains('hidden')) {
+                                syncBox.classList.add('hidden');
+                                if (syncFillEl) syncFillEl.style.width = '0%';
+                            }
+                        }
+                    }
+                    return state;
+                } catch (_) {
+                    return null;
+                }
+            };
+
+            window.markAnimeIdSynced = function (animeId, synced = true, persistRemote = true) {
+                const idNum = Number(animeId || 0);
+                if (idNum <= 0) return;
+                const set = window.getSyncedAnimeIdSet();
+                if (synced) set.add(idNum);
+                else set.delete(idNum);
+                window.saveSyncedAnimeIdSet(set);
+                if (typeof window.updateSyncPendingHint === 'function') window.updateSyncPendingHint();
+                if (persistRemote && !isVaultSyncRunning) {
+                    clearTimeout(syncPersistTimer);
+                    syncPersistTimer = setTimeout(() => {
+                        const latestIds = Array.from(window.getSyncedAnimeIdSet());
+                        window.saveVaultSyncStateToServer({ synced_ids: latestIds }, true);
+                    }, 350);
+                }
+            };
+
+            function formatSyncEta(seconds) {
+                const s = Math.max(0, Math.round(Number(seconds) || 0));
+                if (s < 1) return '< 1 dtk';
+                if (s < 60) return `~${s} dtk`;
+                const mins = Math.floor(s / 60);
+                const remSec = s % 60;
+                if (mins >= 60) {
+                    const hrs = Math.floor(mins / 60);
+                    const remMin = mins % 60;
+                    return remMin > 0 ? `~${hrs} jam ${remMin} mnt` : `~${hrs} jam`;
+                }
+                return remSec > 0 ? `~${mins} mnt ${remSec} dtk` : `~${mins} mnt`;
+            }
+
+            window.updateSyncPendingHint = function () {
+                const list = Array.isArray(allAnimes) ? allAnimes : [];
+                const syncedSet = window.getSyncedAnimeIdSet();
+                const pendingCount = list.filter(a => !syncedSet.has(Number(a.id))).length;
+                if (btnSyncInc) {
+                    btnSyncInc.textContent = pendingCount > 0
+                        ? `🔄 Sinkron Beberapa (${pendingCount})`
+                        : '🔄 Sinkron Beberapa';
+                }
+                if (pendingHintEl) {
+                    if (!list.length) {
+                        pendingHintEl.textContent = 'Belum ada daftar anime.';
+                    } else if (pendingCount === 0) {
+                        pendingHintEl.textContent = `Semua ${list.length} anime sudah disinkron ✓`;
+                    } else {
+                        pendingHintEl.textContent = `${pendingCount} dari ${list.length} anime belum disinkron (estimasi ${formatSyncEta(pendingCount * 1.25)})`;
+                    }
+                }
+            };
+
+            window.updateSyncPendingHint();
+            if (!document.body.classList.contains('auth-locked')) {
+                window.loadVaultSyncStateFromServer();
+            }
+
+            if (btnCancelSync) {
+                btnCancelSync.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    cancelVaultSync = true;
+                    if (syncStatusEl) syncStatusEl.textContent = 'Menghentikan... progres tersimpan';
+                });
+            }
+
+            async function runVaultSync(mode = 'incremental') {
+                if (isVaultSyncRunning) return;
+                const remoteState = await window.loadVaultSyncStateFromServer();
+                if (remoteState && remoteState.is_running && remoteState.active_run_id !== localActiveRunId) {
+                    if (typeof showToast === 'function') {
+                        showToast('Sinkronisasi sedang berjalan di perangkat lain.', true);
+                    }
+                    return;
+                }
+
+                const allList = Array.isArray(allAnimes) ? allAnimes.slice() : [];
+                if (!allList.length) {
+                    if (typeof showToast === 'function') showToast('Daftar anime masih kosong.', true);
+                    return;
+                }
+
+                if (mode === 'full') {
+                    window.saveSyncedAnimeIdSet(new Set());
+                    window.updateSyncPendingHint();
+                }
+
+                const syncedSet = window.getSyncedAnimeIdSet();
+                const listToSync = mode === 'full'
+                    ? allList
+                    : allList.filter(a => !syncedSet.has(Number(a.id)));
+
+                const animeMissingMeta = (a) => !Number(a.mal_id || 0)
+                    || !String(a.genres || '').trim()
+                    || Number(a.eps_total || 0) <= 0
+                    || !String(a.gambar_path || '').trim();
+                const needMetaEnrich = mode === 'full' || listToSync.some(animeMissingMeta);
+
+                if (mode === 'incremental' && listToSync.length === 0 && !needMetaEnrich) {
+                    if (typeof showToast === 'function') {
+                        showToast('Semua anime sudah tersinkron. Pakai "Full Sinkron" jika ingin cek ulang semua.');
+                    }
+                    return;
+                }
+
+                isVaultSyncRunning = true;
+                cancelVaultSync = false;
+                localActiveRunId = 'run_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+
+                if (btnCancelSync) btnCancelSync.classList.remove('hidden');
+                if (btnSyncInc) btnSyncInc.disabled = true;
+                if (btnSyncFull) btnSyncFull.disabled = true;
+                if (mode === 'full' && btnSyncFull) btnSyncFull.textContent = '⏳ Full Sinkron...';
+                else if (btnSyncInc) btnSyncInc.textContent = '⏳ Menyinkronkan...';
+
+                if (syncBox) syncBox.classList.remove('hidden');
+                if (failedBoxEl) failedBoxEl.classList.add('hidden');
+                if (failedListEl) failedListEl.innerHTML = '';
+                if (syncFillEl) syncFillEl.style.width = '4%';
+                const initialEtaStr = `Estimasi sisa: ${formatSyncEta(Math.max(1, listToSync.length) * 1.25)}`;
+                if (syncEtaEl) syncEtaEl.textContent = initialEtaStr;
+
+                await window.saveVaultSyncStateToServer({
+                    synced_ids: Array.from(syncedSet),
+                    failed_items: [],
+                    is_running: true,
+                    active_run_id: localActiveRunId,
+                    progress_done: 0,
+                    progress_total: listToSync.length,
+                    progress_title: needMetaEnrich ? 'Menyelaraskan metadata anime...' : (listToSync[0]?.judul || ''),
+                    progress_eta: initialEtaStr
+                }, true);
+
+                const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+                let totalAnimeEnriched = 0;
+                let totalWaifuSynced = 0;
+                let doneThisRun = 0;
+                const failedItems = [];
+
+                try {
+                    // Tahap 1: Lengkapi metadata & poster anime yang masih kurang (hanya jika diperlukan)
+                    if (needMetaEnrich) {
+                        if (syncStatusEl) syncStatusEl.textContent = 'Menyelaraskan metadata anime...';
+                        let afterId = 0;
+                        for (let batch = 0; batch < 30; batch++) {
+                            if (cancelVaultSync) break;
+                            const eRes = await fetch(`api.php?action=enrich_missing_anime_meta&after_id=${afterId}`, {
+                                credentials: 'same-origin'
+                            });
+                            const eData = await eRes.json();
+                            if (!eData || !eData.success) break;
+                            totalAnimeEnriched += Number(eData.enriched || 0);
+                            if (eData.done || !eData.next_after_id || eData.next_after_id <= afterId) break;
+                            afterId = eData.next_after_id;
+                            await sleep(650);
+                        }
+                    }
+
+                    // Tahap 2: Sinkronkan karakter & gambar/judul waifu bertahap (1 anime / 950ms + auto-retry aman)
+                    const total = listToSync.length;
+                    const phase2StartMs = Date.now();
+                    for (let i = 0; i < total; i++) {
+                        if (cancelVaultSync) break;
+                        const a = listToSync[i];
+                        const pct = Math.min(98, Math.max(8, Math.round(((i + 1) / Math.max(1, total)) * 100)));
+                        if (syncFillEl) syncFillEl.style.width = pct + '%';
+                        if (syncStatusEl) syncStatusEl.textContent = `Sinkron ${i + 1}/${total}: ${a.judul || 'Anime'}`;
+
+                        const remainingBeforeThis = total - i;
+                        const avgSec = doneThisRun > 0
+                            ? Math.max(0.95, (Date.now() - phase2StartMs) / doneThisRun / 1000)
+                            : 1.25;
+                        const etaText = `Estimasi sisa: ${formatSyncEta(remainingBeforeThis * avgSec)}`;
+                        if (syncEtaEl) syncEtaEl.textContent = etaText;
+
+                        if (typeof window.fetchAnimeCharactersCached === 'function') {
+                            let lastErr = null;
+                            let syncedOk = false;
+                            const retryWaits = [0, 2400, 3600];
+                            for (let attempt = 0; attempt < retryWaits.length && !syncedOk && !cancelVaultSync; attempt++) {
+                                try {
+                                    if (attempt > 0) {
+                                        if (syncStatusEl) syncStatusEl.textContent = `Coba ulang (${i + 1}/${total}): ${a.judul || 'Anime'}`;
+                                        await sleep(retryWaits[attempt]);
+                                        if (cancelVaultSync) break;
+                                    }
+                                    const cRes = await window.fetchAnimeCharactersCached({
+                                        animeId: Number(a.id) || 0,
+                                        malId: Number(a.mal_id) || 0,
+                                        title: a.judul || ''
+                                    });
+                                    if (cRes && Array.isArray(cRes.data) && cRes.data.length > 0 && typeof syncMatchedWaifusWithAnimeChars === 'function') {
+                                        const count = await syncMatchedWaifusWithAnimeChars(cRes.data, a.judul || '', {
+                                            silentRefresh: true,
+                                            syncGallery: true,
+                                            animeTitles: Array.isArray(cRes.anime_titles) ? cRes.anime_titles : []
+                                        });
+                                        totalWaifuSynced += Number(count || 0);
+                                    }
+                                    window.markAnimeIdSynced(a.id, true, false);
+                                    syncedOk = true;
+                                } catch (err) {
+                                    lastErr = err;
+                                }
+                            }
+                            if (!syncedOk && !cancelVaultSync) {
+                                failedItems.push({
+                                    id: Number(a.id) || 0,
+                                    title: a.judul || `Anime #${a.id}`,
+                                    reason: (lastErr && lastErr.message) ? lastErr.message : 'Gagal mengambil data API'
+                                });
+                            }
+                        }
+
+                        doneThisRun++;
+                        if ((doneThisRun % 5 === 0) && !cancelVaultSync) {
+                            await window.saveVaultSyncStateToServer({
+                                synced_ids: Array.from(window.getSyncedAnimeIdSet()),
+                                is_running: true,
+                                active_run_id: localActiveRunId,
+                                progress_done: doneThisRun,
+                                progress_total: total,
+                                progress_title: a.judul || 'Anime',
+                                progress_eta: etaText
+                            }, true);
+                        }
+
+                        if (i < total - 1 && !cancelVaultSync) {
+                            await sleep(950);
+                        }
+                    }
+
+                    if (syncFillEl) syncFillEl.style.width = '100%';
+                    if (syncStatusEl) syncStatusEl.textContent = cancelVaultSync ? `Dihentikan (${doneThisRun}/${total} tersimpan).` : 'Selesai!';
+                    if (syncEtaEl) syncEtaEl.textContent = cancelVaultSync ? 'Progres sudah disimpan — lanjutkan kapan saja.' : 'Estimasi sisa: selesai (0 dtk)';
+
+                    renderFailedSyncItems(failedItems);
+
+                    const nowStamp = new Date().toLocaleString('id-ID', {
+                        day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'
+                    });
+                    const failNote = failedItems.length > 0 ? `, ${failedItems.length} belum` : '';
+                    const summaryText = cancelVaultSync
+                        ? `Dihentikan (${doneThisRun}/${total} dicek, ${totalWaifuSynced} waifu)`
+                        : `${totalAnimeEnriched} anime & ${totalWaifuSynced} waifu diperbarui${failNote}`;
+
+                    const savedState = await window.saveVaultSyncStateToServer({
+                        synced_ids: Array.from(window.getSyncedAnimeIdSet()),
+                        failed_items: failedItems,
+                        last_run_at: nowStamp,
+                        last_mode: mode,
+                        last_summary: summaryText,
+                        is_running: false,
+                        active_run_id: '',
+                        progress_done: doneThisRun,
+                        progress_total: total,
+                        progress_title: '',
+                        progress_eta: ''
+                    }, true);
+                    renderSyncHistoryBanner(savedState || { last_run_at: nowStamp, last_mode: mode, last_summary: summaryText });
+
+                    if (typeof markLocalSyncChange === 'function') {
+                        markLocalSyncChange('anime');
+                        markLocalSyncChange('waifu');
+                    }
+                    if (typeof loadAnimes === 'function') await loadAnimes(true);
+                    if (typeof loadWaifus === 'function') await loadWaifus(true);
+                    if (typeof loadDashboard === 'function') await loadDashboard();
+
+                    if (typeof showToast === 'function') {
+                        const statusPrefix = cancelVaultSync
+                            ? `Sinkronisasi dihentikan (${doneThisRun}/${listToSync.length} disimpan)`
+                            : (mode === 'full' ? 'Full sinkron selesai' : 'Sinkronisasi selesai');
+                        const failSuffix = failedItems.length > 0 ? ` (${failedItems.length} belum — cek daftar di Setting)` : '';
+                        showToast(`${statusPrefix}: ${totalAnimeEnriched} anime & ${totalWaifuSynced} waifu diperbarui.${failSuffix}`);
+                    }
+                } catch (err) {
+                    await window.saveVaultSyncStateToServer({
+                        synced_ids: Array.from(window.getSyncedAnimeIdSet()),
+                        failed_items: failedItems,
+                        is_running: false,
+                        active_run_id: ''
+                    }, true);
+                    if (typeof showToast === 'function') {
+                        showToast('Terjadi kendala saat sinkronisasi. Progres sebelumnya tetap tersimpan.', true);
+                    }
+                } finally {
+                    isVaultSyncRunning = false;
+                    localActiveRunId = '';
+                    if (btnSyncInc) btnSyncInc.disabled = false;
+                    if (btnSyncFull) btnSyncFull.disabled = false;
+                    if (btnSyncFull) btnSyncFull.textContent = '🔁 Full Sinkron';
+                    window.updateSyncPendingHint();
+                    setTimeout(() => {
+                        if (syncBox && !isVaultSyncRunning) {
+                            syncBox.classList.add('hidden');
+                            if (syncFillEl) syncFillEl.style.width = '0%';
+                        }
+                    }, 1800);
+                }
+            }
+
+            if (btnSyncInc) {
+                btnSyncInc.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    runVaultSync('incremental');
+                });
+            }
+
+            if (btnSyncFull) {
+                btnSyncFull.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    runVaultSync('full');
+                });
+            }
         }
 
         document.addEventListener('DOMContentLoaded', initThemeSettings);
@@ -11652,6 +13882,9 @@
         (function () {
             const switcher = document.getElementById('bottom-nav-switcher');
             if (!switcher) return;
+            if (typeof window.enhanceLiquidBubbleSwitcher === 'function') {
+                window.enhanceLiquidBubbleSwitcher(switcher);
+            }
             const radios = switcher.querySelectorAll('input[name="bnav"]');
             const pageMap = { 'dashboard': 1, 'anime': 2, 'waifu': 3 };
 
@@ -11790,20 +14023,18 @@
 
                 _origShowPage(name);
 
-                if (isDragging) {
-                    setTimeout(() => {
-                        triggerEdgeCollisionEffect(nextIndex, prevIndex);
-                    }, 40);
-                } else {
-                    triggerEdgeCollisionEffect(nextIndex, prevIndex);
+                if (typeof window.triggerLiquidBubblePulse === 'function' && !isDragging) {
+                    const distSlots = Math.abs(nextIndex - prevIndex);
+                    window.triggerLiquidBubblePulse(switcher, distSlots >= 2 ? 480 : 380);
                 }
 
                 if (isDragging) {
                     switcher.setAttribute('data-prev', pageMap[name]);
                 } else {
+                    syncEdgeCollisionWithLayerPosition(nextIndex, prevIndex);
                     setTimeout(() => {
                         switcher.setAttribute('data-prev', pageMap[name]);
-                    }, 550);
+                    }, 560);
                 }
             };
 
@@ -11811,6 +14042,11 @@
             let hasMoved = false;
             let wasDragging = false;
             let startX = 0;
+            let lastClientX = 0;
+            let smoothedBnavDelta = 0;
+            let pendingEdgeCollisionSide = 0;
+            let dragRaf = null;
+            let pendingOffsetPx = 0;
             let initialLeft = 0;
             let barWidth = 0;
             let pillWidth = 0;
@@ -11841,6 +14077,9 @@
                 pillWidth = layer.offsetWidth;
 
                 startX = clientX;
+                lastClientX = clientX;
+                smoothedBnavDelta = 0;
+                pendingEdgeCollisionSide = 0;
 
                 const currentChecked = switcher.querySelector('input[name="bnav"]:checked');
                 lastSelectedIndex = currentChecked ? pageMap[currentChecked.value] - 1 : 0;
@@ -11853,6 +14092,7 @@
                     barWidth * (2 / 3) - 2
                 ];
                 initialLeft = slotPositions[lastSelectedIndex] ?? 6;
+                pendingOffsetPx = initialLeft;
 
                 switcher.style.setProperty('--drag-offset', initialLeft + 'px');
             }
@@ -11861,10 +14101,13 @@
                 if (!isDragging) return;
 
                 const deltaX = clientX - startX;
+                const instantDx = clientX - lastClientX;
+                lastClientX = clientX;
+                smoothedBnavDelta = (smoothedBnavDelta * 0.72) + (Math.min(8, Math.abs(instantDx) * 0.55) * 0.28);
 
                 if (!hasMoved && Math.abs(deltaX) > 4) {
                     hasMoved = true;
-                    switcher.classList.add('is-dragging');
+                    switcher.classList.add('is-dragging', 'is-bubble-active');
                     // Cegah label menerima klik saat sedang geser
                     switcher.querySelectorAll('label').forEach(l => l.style.pointerEvents = 'none');
                 }
@@ -11877,12 +14120,19 @@
                     const minLeft = 6;
                     const maxLeft = barWidth - pillWidth - 6;
                     leftPos = Math.max(minLeft, Math.min(leftPos, maxLeft));
+                    pendingOffsetPx = leftPos;
 
-                    switcher.style.setProperty('--drag-offset', leftPos + 'px');
-
-                    // Liquid stretch effect
-                    const stretch = 1 + Math.min(Math.abs(deltaX) / 250, 0.2);
-                    switcher.style.setProperty('--drag-scale', stretch);
+                    const rimAngle = (135 + Math.max(-55, Math.min(55, deltaX * 0.55))).toFixed(1) + 'deg';
+                    switcher.style.setProperty('--lg-delta', smoothedBnavDelta.toFixed(2));
+                    switcher.style.setProperty('--lg-rim-angle', rimAngle);
+                    if (!dragRaf) {
+                        dragRaf = requestAnimationFrame(() => {
+                            dragRaf = null;
+                            if (isDragging) {
+                                switcher.style.setProperty('--drag-offset', pendingOffsetPx + 'px');
+                            }
+                        });
+                    }
 
                     // --- LOGIKA PERSENTASE (Lebih akurat di semua layar HP) ---
                     // Cek posisi tengah pill relatif terhadap lebar bar
@@ -11908,25 +14158,42 @@
                     const pushingLeftWall = rawLeftPos < minLeft - 0.5;
                     const pushingRightWall = rawLeftPos > maxLeft + 0.5;
                     if (pushingLeftWall && closestIndex === 0) {
-                        triggerEdgeCollisionEffect(1, 1, true);
+                        pendingEdgeCollisionSide = 1;
                     } else if (pushingRightWall && closestIndex === 2) {
-                        triggerEdgeCollisionEffect(3, 3, true);
+                        pendingEdgeCollisionSide = 3;
+                    } else {
+                        pendingEdgeCollisionSide = 0;
                     }
-
                 }
             }
 
             function endDrag() {
                 if (!isDragging) return;
+                if (dragRaf) {
+                    cancelAnimationFrame(dragRaf);
+                    dragRaf = null;
+                }
+
+                const edgeSideToHit = pendingEdgeCollisionSide;
+                pendingEdgeCollisionSide = 0;
 
                 if (hasMoved) {
                     switcher.classList.remove('is-dragging');
+                    switcher.classList.remove('is-bubble-active');
                     switcher.style.removeProperty('--drag-scale');
+                    switcher.style.setProperty('--lg-delta', '0');
+                    switcher.style.setProperty('--lg-rim-angle', '135deg');
                     switcher.querySelectorAll('label').forEach(l => l.style.removeProperty('pointer-events'));
 
                     setTimeout(() => {
                         if (!isDragging) switcher.style.removeProperty('--drag-offset');
                     }, 40);
+
+                    if (edgeSideToHit === 1 || edgeSideToHit === 3) {
+                        setTimeout(() => {
+                            triggerEdgeCollisionEffect(edgeSideToHit, edgeSideToHit, true);
+                        }, 45);
+                    }
 
                     wasDragging = true;
                     setTimeout(() => { wasDragging = false; }, 300); // Shield klik lebih lama

@@ -1,15 +1,15 @@
 
 
-const CACHE_NAME   = 'anime-waifu-vault-v71';
-const STATIC_CACHE = 'static-v71';
-const CDN_CACHE    = 'cdn-v71';
+const CACHE_NAME   = 'anime-waifu-vault-v114';
+const STATIC_CACHE = 'static-v114';
+const CDN_CACHE    = 'cdn-v114';
 
 // ── ASET KRITIKAL LOKAL ─────────────────────────────────────────────────────
 const CRITICAL_ASSETS = [
     './',
-    './index.php?cachebust=45',
-    './search_api.js?v=20261208c',
-    './auth.js?v=20261208a',
+    './index.php?cachebust=88',
+    './search_api.js?v=20261211a',
+    './auth.js?v=20261209g',
     './vendor/tailwindcss-cdn.js',
     './manifest.php',
     './icons/icon.png',
